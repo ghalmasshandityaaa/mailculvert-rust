@@ -363,21 +363,22 @@ fn a_process_that_stood_still_does_not_win_with_an_old_number() {
     assert!(slow.save("key", "next", 40).unwrap());
 }
 
-#[cfg(unix)]
 #[test]
 fn a_directory_that_cannot_be_used_sends_nothing_and_says_what_to_do() {
     let server = vendor(|_, _| brevo_ok());
     let directory = directory();
     fs::write(directory.join("file"), "").unwrap();
-    let mut roots = vec![directory.join("file/x")];
-    let locked = directory.join("locked");
-    fs::create_dir(&locked).unwrap();
-    let permissions = std::os::unix::fs::PermissionsExt::from_mode(0o500);
-    fs::set_permissions(&locked, permissions).unwrap();
-    // The administrator may write everywhere.
-    if fs::write(locked.join("probe"), "").is_err() {
-        roots.extend([locked.clone(), locked.join("x")]);
-    }
+    let roots = vec![directory.join("file/x")];
+    #[cfg(unix)]
+    let roots = {
+        let locked = directory.join("locked");
+        fs::create_dir(&locked).unwrap();
+        let permissions = std::os::unix::fs::PermissionsExt::from_mode(0o500);
+        fs::set_permissions(&locked, permissions).unwrap();
+        // The administrator may write everywhere.
+        let is_administrator = fs::write(locked.join("probe"), "").is_ok();
+        if is_administrator { roots } else { [roots, vec![locked.clone(), locked.join("x")]].concat() }
+    };
     for root in roots {
         let options = Options::new([brevo(&server.url())]).store(FileStore::new(root));
         let error = fails(start(options).send(&message()), ErrorCode::Store);
@@ -386,7 +387,7 @@ fn a_directory_that_cannot_be_used_sends_nothing_and_says_what_to_do() {
     assert_eq!(server.count(), 0);
 }
 
-/// A name that is not free before all who have the file open have closed it, and a file that nobody else may open.
+/// A virus scanner lets nobody else open a file, and a file that is removed stays until all have closed it.
 #[cfg(windows)]
 #[test]
 fn a_file_that_is_in_use_is_waited_for_but_not_forever() {
@@ -395,7 +396,6 @@ fn a_file_that_is_in_use_is_waited_for_but_not_forever() {
     let store = FileStore::new(&*root);
     assert!(store.save("key", "first", 0).unwrap());
     let path = root.join(&names(&root, ".json")[0]);
-    let name = crate::encoding::sha256("key");
     let held = |file: fs::File| {
         thread::spawn(move || {
             thread::sleep(std::time::Duration::from_millis(200));
@@ -413,15 +413,12 @@ fn a_file_that_is_in_use_is_waited_for_but_not_forever() {
     assert!(error.contains("choose another directory with FileStore::new, or a database"), "{error}");
     drop(file);
 
-    let temporary = root.join("next");
-    fs::copy(&path, &temporary).unwrap();
     let reader = held(fs::File::open(&path).unwrap());
     // DELETE, and FILE_FLAG_DELETE_ON_CLOSE.
     drop(fs::OpenOptions::new().access_mode(0x0001_0000).custom_flags(0x0400_0000).open(&path).unwrap());
     assert!(fs::File::open(&path).is_err(), "it is being removed");
-    assert!(store.publish(&temporary, &name, 1).unwrap());
+    assert_eq!(store.load("key").unwrap(), None);
     reader.join().unwrap();
-    assert_eq!(store.load("key").unwrap().unwrap().value, "first");
 }
 
 #[test]
