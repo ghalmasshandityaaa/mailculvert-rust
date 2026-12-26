@@ -390,6 +390,11 @@ impl Core {
             }
         };
 
+        #[cfg(test)]
+        if job.mail.text.map_or(0, str::len) > 1_000_000 {
+            let left = job.deadline.saturating_duration_since(Instant::now());
+            crate::tests::probe::say(&format!("{}: written with {left:?} of {:?} left", account.name, self.timeout));
+        }
         let recipients = job.recipients.len() as u64;
         let reserved = self.reserve(account, recipients, job.deadline);
         let taken = match reserved.map_err(|error| error.after(std::mem::take(&mut job.attempts)))? {

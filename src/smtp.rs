@@ -446,10 +446,23 @@ pub(crate) fn send(provider: Provider, server: &Server, envelope: &Envelope<'_>,
         Err(trouble) => return trouble.into_reply(),
     };
     // From here on there is no goodbye before the reply: it would be a line of the message.
-    if let Err(trouble) = session.write_message(envelope.mime) {
+    #[cfg(test)]
+    let begin = Instant::now();
+    let written = session.write_message(envelope.mime);
+    #[cfg(test)]
+    let size = envelope.mime.len();
+    #[cfg(test)]
+    if size > 1_000_000 {
+        crate::tests::probe::say(&format!("{size} bytes: message {written:?} after {:?}", begin.elapsed()));
+    }
+    if let Err(trouble) = written {
         return trouble.into_reply();
     }
     let handed_over = session.write(b".\r\n");
+    #[cfg(test)]
+    if size > 1_000_000 {
+        crate::tests::probe::say(&format!("{size} bytes: dot {handed_over:?} after {:?}", begin.elapsed()));
+    }
     let reply = match handed_over.and_then(|()| read_reply(&mut session.stream)) {
         Ok(reply) => reply,
         Err(error) => return Reply::refused(Outcome::Unclear, error.to_string()),
