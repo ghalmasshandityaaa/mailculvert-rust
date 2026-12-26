@@ -1,5 +1,4 @@
 mod config;
-pub(crate) mod probe;
 mod processes;
 mod send;
 mod smtp;

@@ -159,7 +159,9 @@ fn a_reply_before_the_message_is_complete_counts() {
     let refusal = "354 go\r\n552 5.3.4 too big";
     let server = mail_server(Plan { extensions: vec!["AUTH PLAIN"], ..Plan::when("DATA", say(refusal)) });
     let large = message().text("x".repeat(8_000_000));
-    let error = fails(alone(smtp(server.port)).send(&large), ErrorCode::Rejected);
+    // Much time, because a slow machine needs more than a second to write such a message.
+    let mailculvert = start(in_memory([smtp(server.port)]).timeout(Duration::from_secs(20)));
+    let error = fails(mailculvert.send(&large), ErrorCode::Rejected);
     assert!(error.to_string().contains("552 5.3.4 too big"), "{error}");
 }
 

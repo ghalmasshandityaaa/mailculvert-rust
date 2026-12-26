@@ -15,6 +15,10 @@ const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 /// After this long without progress in writing it looks whether the other side has said something.
 const STALL: Duration = Duration::from_millis(100);
 
+/// Windows goes on with a call that has timed out: its bytes are sent all the same, and once more when it is repeated.
+/// So the time limits of the system are not used there.
+const IS_POLLED: bool = cfg!(windows);
+
 /// For an answer that has arrived when the time is over.
 pub(crate) const LAST_WORD: Duration = Duration::from_millis(100);
 
@@ -162,7 +166,10 @@ fn connect_first(addresses: &[SocketAddr], deadline: Instant) -> io::Result<TcpS
     for (i, address) in addresses.iter().enumerate() {
         let share = left(deadline)? / (addresses.len() - i) as u32;
         match TcpStream::connect_timeout(address, share.max(Duration::from_millis(1))) {
-            Ok(tcp) => return Ok(tcp),
+            Ok(tcp) => {
+                tcp.set_nonblocking(IS_POLLED)?;
+                return Ok(tcp);
+            }
             Err(error) => last = error,
         }
     }
@@ -218,12 +225,22 @@ impl Timed {
         limit: fn(&TcpStream, Option<Duration>) -> io::Result<()>,
         mut work: impl FnMut(&mut TcpStream) -> io::Result<usize>,
     ) -> io::Result<usize> {
+        let begin = Instant::now();
         loop {
-            limit(&self.tcp, Some(left(self.deadline)?))?;
+            let left = left(self.deadline)?;
+            if !IS_POLLED {
+                limit(&self.tcp, Some(left))?;
+            }
             match work(&mut self.tcp) {
                 Err(error) if error.kind() == ErrorKind::Interrupted => {}
                 // Which of the two it is depends on the system. The loop sees that the time is over.
-                Err(error) if matches!(error.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {}
+                Err(error) if matches!(error.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {
+                    if IS_POLLED {
+                        // Makes a wait longer by a tenth at most, or by a millisecond.
+                        let pause = begin.elapsed() / 10;
+                        thread::sleep(pause.clamp(Duration::from_millis(1), Duration::from_millis(20)).min(left));
+                    }
+                }
                 done => return done,
             }
         }

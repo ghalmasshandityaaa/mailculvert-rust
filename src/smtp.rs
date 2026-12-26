@@ -343,23 +343,31 @@ impl Session {
         Trouble::Refused(outcome, reason)
     }
 
-    /// The message without its final dot.
+    /// The message with its final dot. After an error the server has certainly not got the dot.
     pub(crate) fn write_message(&mut self, mime: &str) -> Result<(), Trouble> {
         let is_quiet = self.stream.buffer().is_empty();
         let written = if is_quiet { self.write(stuffed(mime).as_bytes()) } else { Ok(()) };
         // A server that gave up is found out here, while it is still certain that it has not taken the message.
         if written.is_err() || self.is_disturbed() {
-            // The time of the call may be over, but what the server has said is here already.
-            self.deadline = self.deadline.max(Instant::now() + LAST_WORD);
-            let reply = match (self.reply(REPLY_TIMEOUT), written) {
-                (Err(_), Err(error)) => return Err(error.into()),
-                (reply, _) => reply?,
-            };
-            self.check(Stage::Message, reply, 0)?;
+            return Err(self.why_not(written));
         }
         // Without time the dot is not written, and that must not look like a lost answer.
         left(self.deadline)?;
-        Ok(())
+        // The buffers of the system can have taken the whole message from a server that reads nothing, but not the dot.
+        self.write(b".\r\n").map_err(|error| self.why_not(Err(error)))
+    }
+
+    /// What the server said before it had the whole message, or else why that could not be written.
+    fn why_not(&mut self, written: io::Result<()>) -> Trouble {
+        // The time of the call may be over, but what the server has said is here already.
+        self.deadline = self.deadline.max(Instant::now() + LAST_WORD);
+        match (self.reply(REPLY_TIMEOUT), written) {
+            (Ok(reply), _) if reply.code >= 400 => {
+                Trouble::Refused(classify(self.provider, Stage::Message, &reply), reply.to_string())
+            }
+            (Ok(reply), _) => unexpected(&reply),
+            (Err(_), Err(error)) | (Err(error), Ok(())) => error.into(),
+        }
     }
 }
 
@@ -446,24 +454,10 @@ pub(crate) fn send(provider: Provider, server: &Server, envelope: &Envelope<'_>,
         Err(trouble) => return trouble.into_reply(),
     };
     // From here on there is no goodbye before the reply: it would be a line of the message.
-    #[cfg(test)]
-    let begin = Instant::now();
-    let written = session.write_message(envelope.mime);
-    #[cfg(test)]
-    let size = envelope.mime.len();
-    #[cfg(test)]
-    if size > 1_000_000 {
-        crate::tests::probe::say(&format!("{size} bytes: message {written:?} after {:?}", begin.elapsed()));
-    }
-    if let Err(trouble) = written {
+    if let Err(trouble) = session.write_message(envelope.mime) {
         return trouble.into_reply();
     }
-    let handed_over = session.write(b".\r\n");
-    #[cfg(test)]
-    if size > 1_000_000 {
-        crate::tests::probe::say(&format!("{size} bytes: dot {handed_over:?} after {:?}", begin.elapsed()));
-    }
-    let reply = match handed_over.and_then(|()| read_reply(&mut session.stream)) {
+    let reply = match read_reply(&mut session.stream) {
         Ok(reply) => reply,
         Err(error) => return Reply::refused(Outcome::Unclear, error.to_string()),
     };

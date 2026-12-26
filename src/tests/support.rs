@@ -208,11 +208,7 @@ pub fn vendor_with(
             }
         }
     };
-    let port = listen(move |tcp| {
-        if let Err(error) = serve(tcp) {
-            super::probe::say(&format!("the vendor stopped: {error:?}"));
-        }
-    });
+    let port = listen(move |tcp| drop(serve(tcp)));
     Vendor { port, requests }
 }
 
