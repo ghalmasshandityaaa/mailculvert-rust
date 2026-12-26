@@ -92,7 +92,7 @@ fn child() {
                 let result = mailculvert.send(&message);
                 if let Err(error) = &result {
                     if error.code() == crate::ErrorCode::Store {
-                        super::probe::say(&format!("child: {error}"));
+                        eprintln!("{error}");
                     }
                 }
                 outcomes.lock().unwrap().push(result.map_or_else(|error| error.code().as_str(), |_| "accepted"));

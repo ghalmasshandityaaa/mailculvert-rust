@@ -3,16 +3,19 @@ use std::fs::{self, DirBuilder, File, OpenOptions};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::thread;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
 use super::{Document, Store, StoreError};
 use crate::encoding::{random_id, sha256};
 
-/// How many versions of a document stay on the disk.
-const KEPT: i64 = 8;
+/// How many versions of a document stay on the disk. So many others can be faster while a process stands still.
+const KEPT: i64 = 32;
 const LEFT_OVER: Duration = Duration::from_secs(3600);
+/// How long a file may be in use by others before that is an error.
+const PATIENCE: Duration = Duration::from_secs(1);
 
 /// Files in a directory, for all processes of one machine. This is the store without any other choice.
 ///
@@ -35,6 +38,8 @@ struct Content {
     key: String,
     version: i64,
     value: String,
+    /// Tells apart two writers of the same version and value.
+    id: String,
 }
 
 impl FileStore {
@@ -126,26 +131,40 @@ impl FileStore {
         if self.latest(&name)? != expected_version {
             return Ok(false);
         }
-        self.commit(key, value, expected_version + 1)
-    }
-
-    /// The step after the look at the version. Any time can have gone by in between.
-    pub(crate) fn commit(&self, key: &str, value: &str, version: i64) -> io::Result<bool> {
-        let name = sha256(key);
-        let temporary = self.root.join(format!("{name}.{}.tmp", random_id()));
-        let content = Content { key: key.to_owned(), version, value: value.to_owned() };
-        let linked = create(&temporary).and_then(|mut file| {
+        let version = expected_version + 1;
+        let id = random_id();
+        let temporary = self.root.join(format!("{name}.{id}.tmp"));
+        let content = Content { key: key.to_owned(), version, value: value.to_owned(), id };
+        let saved = patiently(|| create(&temporary)).and_then(|mut file| {
             file.write_all(&serde_json::to_vec(&content)?)?;
             file.sync_all()?;
-            fs::hard_link(&temporary, self.path(&name, version))
+            // The disk can have taken long, and by now the number may even be free again.
+            Ok(self.latest(&name)? == expected_version && self.publish(&temporary, &name, version)?)
         });
+        // A failure changes nothing, and what is left goes away with the next `open`.
         let _ = fs::remove_file(&temporary);
-        match linked {
-            Err(error) if error.kind() == ErrorKind::AlreadyExists => return Ok(false),
-            linked => linked?,
+        saved
+    }
+
+    /// The step after the last look at the version. Any time can have gone by in between.
+    pub(crate) fn publish(&self, temporary: &Path, name: &str, version: i64) -> io::Result<bool> {
+        let path = self.path(name, version);
+        let mut is_repeated = false;
+        let linked = patiently(|| match fs::hard_link(temporary, &path) {
+            // The link can have been made although it gave an error.
+            Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+                Ok(is_repeated && fs::read(&path)? == fs::read(temporary)?)
+            }
+            linked => {
+                is_repeated = true;
+                linked.map(|()| true)
+            }
+        });
+        if !linked? {
+            return Ok(false);
         }
         sync_directory(&self.root)?;
-        let all = self.versions(&name)?;
+        let all = self.versions(name)?;
         if all.iter().max() >= Some(&(version + KEPT)) {
             // Either others went on from this version, or its number was free again. Nobody can tell.
             return Err(io::Error::other("this process stood still for too long"));
@@ -153,7 +172,7 @@ impl FileStore {
         for old in all.into_iter().filter(|old| *old <= version - KEPT) {
             // The document has been saved, so a failure is left to the next one. Windows keeps a file that
             // somebody reads.
-            let _ = fs::remove_file(self.path(&name, old));
+            let _ = fs::remove_file(self.path(name, old));
         }
         Ok(true)
     }
@@ -171,7 +190,7 @@ impl FileStore {
 
 impl Store for FileStore {
     fn load(&self, key: &str) -> Result<Option<Document>, StoreError> {
-        self.attempt(|| self.read(key))
+        self.attempt(|| patiently(|| self.read(key)))
     }
 
     fn save(&self, key: &str, value: &str, expected_version: i64) -> Result<bool, StoreError> {
@@ -196,6 +215,21 @@ fn own_end(name: &str) -> Option<&str> {
         _ => false,
     };
     is_own.then(|| parts[parts.len() - 1])
+}
+
+/// Repeats what Windows refuses while a file is in use: one that another process is just removing, or that a virus
+/// scanner looks at, gives "access denied", "sharing violation" or "delete pending". Who really lacks the right gets the
+/// same error a little later.
+fn patiently<T>(mut work: impl FnMut() -> io::Result<T>) -> io::Result<T> {
+    let end = Instant::now() + PATIENCE;
+    loop {
+        let done = work();
+        let code = done.as_ref().err().and_then(io::Error::raw_os_error);
+        if !(cfg!(windows) && matches!(code, Some(5 | 32 | 303)) && Instant::now() < end) {
+            return done;
+        }
+        thread::sleep(Duration::from_millis(5));
+    }
 }
 
 /// A new file that only its owner can read.

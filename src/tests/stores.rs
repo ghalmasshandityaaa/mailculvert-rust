@@ -322,11 +322,11 @@ fn only_the_owner_reads_the_files_and_old_ones_go_away() {
     let make_old = |path: &Path| fs::File::open(path).unwrap().set_modified(std::time::UNIX_EPOCH).unwrap();
     make_old(&root.join(&old));
     let store = FileStore::new(&root);
-    for version in 0..20 {
+    for version in 0..40 {
         assert!(store.save("key", "1", version).unwrap());
     }
     let files = names(&root, ".json");
-    assert_eq!(files.len(), 8);
+    assert_eq!(files.len(), 32);
     assert!(files.iter().all(|name| name.len() > 70 && mode(&root.join(name)) == 0o600));
     assert_eq!(fs::read_to_string(root.join(".gitignore")).unwrap(), "*\n");
     assert_eq!(names(&root, ".tmp"), [new]);
@@ -351,14 +351,16 @@ fn a_process_that_stood_still_does_not_win_with_an_old_number() {
     let (slow, fast) = (FileStore::new(&*root), FileStore::new(&*root));
     assert!(slow.save("key", "first", 0).unwrap());
     // Between the look at the version and the creation of the next one.
-    for version in 1..12 {
+    for version in 1..40 {
         assert!(fast.save("key", &format!("fast{version}"), version).unwrap());
     }
-    let error = slow.commit("key", "slow", 2).unwrap_err();
+    let temporary = root.join("slow");
+    fs::write(&temporary, "").unwrap();
+    let error = slow.publish(&temporary, &crate::encoding::sha256("key"), 2).unwrap_err();
     assert!(error.to_string().contains("stood still"), "{error}");
-    let expected = Document { value: "fast11".into(), version: 12 };
+    let expected = Document { value: "fast39".into(), version: 40 };
     assert_eq!(slow.load("key").unwrap().unwrap(), expected);
-    assert!(slow.save("key", "next", 12).unwrap());
+    assert!(slow.save("key", "next", 40).unwrap());
 }
 
 #[cfg(unix)]
@@ -384,6 +386,44 @@ fn a_directory_that_cannot_be_used_sends_nothing_and_says_what_to_do() {
     assert_eq!(server.count(), 0);
 }
 
+/// A name that is not free before all who have the file open have closed it, and a file that nobody else may open.
+#[cfg(windows)]
+#[test]
+fn a_file_that_is_in_use_is_waited_for_but_not_forever() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let root = directory();
+    let store = FileStore::new(&*root);
+    assert!(store.save("key", "first", 0).unwrap());
+    let path = root.join(&names(&root, ".json")[0]);
+    let name = crate::encoding::sha256("key");
+    let held = |file: fs::File| {
+        thread::spawn(move || {
+            thread::sleep(std::time::Duration::from_millis(200));
+            drop(file);
+        })
+    };
+    let alone = || fs::OpenOptions::new().read(true).share_mode(0).open(&path).unwrap();
+
+    let reader = held(alone());
+    assert_eq!(store.load("key").unwrap().unwrap().value, "first");
+    reader.join().unwrap();
+
+    let file = alone();
+    let error = store.load("key").unwrap_err().to_string();
+    assert!(error.contains("choose another directory with FileStore::new, or a database"), "{error}");
+    drop(file);
+
+    let temporary = root.join("next");
+    fs::copy(&path, &temporary).unwrap();
+    let reader = held(fs::File::open(&path).unwrap());
+    // DELETE, and FILE_FLAG_DELETE_ON_CLOSE.
+    drop(fs::OpenOptions::new().access_mode(0x0001_0000).custom_flags(0x0400_0000).open(&path).unwrap());
+    assert!(fs::File::open(&path).is_err(), "it is being removed");
+    assert!(store.publish(&temporary, &name, 1).unwrap());
+    reader.join().unwrap();
+    assert_eq!(store.load("key").unwrap().unwrap().value, "first");
+}
+
 #[test]
 fn a_damaged_file_is_an_error_that_does_not_repeat_its_content() {
     let root = directory();
@@ -393,8 +433,8 @@ fn a_damaged_file_is_an_error_that_does_not_repeat_its_content() {
     for text in [
         "",
         "canary",
-        r#"{"key":"other","version":1,"value":"canary"}"#,
-        r#"{"key":"key","version":2,"value":"canary"}"#,
+        r#"{"key":"other","version":1,"value":"canary","id":"a"}"#,
+        r#"{"key":"key","version":2,"value":"canary","id":"a"}"#,
     ] {
         fs::write(&path, text).unwrap();
         let error = store.load("key").unwrap_err().to_string();
