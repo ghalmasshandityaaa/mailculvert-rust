@@ -1,0 +1,2601 @@
+[
+  {
+    "name": "the least",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": true
+  },
+  {
+    "name": "html only",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "html": "h"
+    },
+    "valid": true
+  },
+  {
+    "name": "an empty subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "",
+      "text": "t"
+    },
+    "valid": true
+  },
+  {
+    "name": "an empty text",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": ""
+    },
+    "valid": true
+  },
+  {
+    "name": "line ends and control characters in a text",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "a\r\nb\n\u0000\t"
+    },
+    "valid": true
+  },
+  {
+    "name": "neither text nor html",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s"
+    },
+    "valid": false
+  },
+  {
+    "name": "nobody in to",
+    "message": {
+      "to": [],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "only a hidden recipient",
+    "message": {
+      "to": [],
+      "subject": "s",
+      "text": "t",
+      "bcc": [
+        "b@example.net"
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "only cc",
+    "message": {
+      "to": [],
+      "subject": "s",
+      "text": "t",
+      "cc": [
+        "b@example.net"
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "50 recipients",
+    "message": {
+      "to": [
+        "r0@example.net",
+        "r1@example.net",
+        "r2@example.net",
+        "r3@example.net",
+        "r4@example.net",
+        "r5@example.net",
+        "r6@example.net",
+        "r7@example.net",
+        "r8@example.net",
+        "r9@example.net",
+        "r10@example.net",
+        "r11@example.net",
+        "r12@example.net",
+        "r13@example.net",
+        "r14@example.net",
+        "r15@example.net",
+        "r16@example.net",
+        "r17@example.net",
+        "r18@example.net",
+        "r19@example.net",
+        "r20@example.net",
+        "r21@example.net",
+        "r22@example.net",
+        "r23@example.net",
+        "r24@example.net",
+        "r25@example.net",
+        "r26@example.net",
+        "r27@example.net",
+        "r28@example.net",
+        "r29@example.net",
+        "r30@example.net",
+        "r31@example.net",
+        "r32@example.net",
+        "r33@example.net",
+        "r34@example.net",
+        "r35@example.net",
+        "r36@example.net",
+        "r37@example.net",
+        "r38@example.net",
+        "r39@example.net",
+        "r40@example.net",
+        "r41@example.net",
+        "r42@example.net",
+        "r43@example.net",
+        "r44@example.net",
+        "r45@example.net",
+        "r46@example.net",
+        "r47@example.net",
+        "r48@example.net",
+        "r49@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": true
+  },
+  {
+    "name": "51 recipients",
+    "message": {
+      "to": [
+        "r0@example.net",
+        "r1@example.net",
+        "r2@example.net",
+        "r3@example.net",
+        "r4@example.net",
+        "r5@example.net",
+        "r6@example.net",
+        "r7@example.net",
+        "r8@example.net",
+        "r9@example.net",
+        "r10@example.net",
+        "r11@example.net",
+        "r12@example.net",
+        "r13@example.net",
+        "r14@example.net",
+        "r15@example.net",
+        "r16@example.net",
+        "r17@example.net",
+        "r18@example.net",
+        "r19@example.net",
+        "r20@example.net",
+        "r21@example.net",
+        "r22@example.net",
+        "r23@example.net",
+        "r24@example.net",
+        "r25@example.net",
+        "r26@example.net",
+        "r27@example.net",
+        "r28@example.net",
+        "r29@example.net",
+        "r30@example.net",
+        "r31@example.net",
+        "r32@example.net",
+        "r33@example.net",
+        "r34@example.net",
+        "r35@example.net",
+        "r36@example.net",
+        "r37@example.net",
+        "r38@example.net",
+        "r39@example.net",
+        "r40@example.net",
+        "r41@example.net",
+        "r42@example.net",
+        "r43@example.net",
+        "r44@example.net",
+        "r45@example.net",
+        "r46@example.net",
+        "r47@example.net",
+        "r48@example.net",
+        "r49@example.net",
+        "x@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "51 over all fields",
+    "message": {
+      "to": [
+        "r0@example.net",
+        "r1@example.net",
+        "r2@example.net",
+        "r3@example.net",
+        "r4@example.net",
+        "r5@example.net",
+        "r6@example.net",
+        "r7@example.net",
+        "r8@example.net",
+        "r9@example.net",
+        "r10@example.net",
+        "r11@example.net",
+        "r12@example.net",
+        "r13@example.net",
+        "r14@example.net",
+        "r15@example.net",
+        "r16@example.net",
+        "r17@example.net",
+        "r18@example.net",
+        "r19@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "cc": [
+        "r20@example.net",
+        "r21@example.net",
+        "r22@example.net",
+        "r23@example.net",
+        "r24@example.net",
+        "r25@example.net",
+        "r26@example.net",
+        "r27@example.net",
+        "r28@example.net",
+        "r29@example.net",
+        "r30@example.net",
+        "r31@example.net",
+        "r32@example.net",
+        "r33@example.net",
+        "r34@example.net",
+        "r35@example.net",
+        "r36@example.net",
+        "r37@example.net",
+        "r38@example.net",
+        "r39@example.net"
+      ],
+      "bcc": [
+        "r40@example.net",
+        "r41@example.net",
+        "r42@example.net",
+        "r43@example.net",
+        "r44@example.net",
+        "r45@example.net",
+        "r46@example.net",
+        "r47@example.net",
+        "r48@example.net",
+        "r49@example.net",
+        "x@example.net"
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "51 of which two are the same",
+    "message": {
+      "to": [
+        "r0@example.net",
+        "r1@example.net",
+        "r2@example.net",
+        "r3@example.net",
+        "r4@example.net",
+        "r5@example.net",
+        "r6@example.net",
+        "r7@example.net",
+        "r8@example.net",
+        "r9@example.net",
+        "r10@example.net",
+        "r11@example.net",
+        "r12@example.net",
+        "r13@example.net",
+        "r14@example.net",
+        "r15@example.net",
+        "r16@example.net",
+        "r17@example.net",
+        "r18@example.net",
+        "r19@example.net",
+        "r20@example.net",
+        "r21@example.net",
+        "r22@example.net",
+        "r23@example.net",
+        "r24@example.net",
+        "r25@example.net",
+        "r26@example.net",
+        "r27@example.net",
+        "r28@example.net",
+        "r29@example.net",
+        "r30@example.net",
+        "r31@example.net",
+        "r32@example.net",
+        "r33@example.net",
+        "r34@example.net",
+        "r35@example.net",
+        "r36@example.net",
+        "r37@example.net",
+        "r38@example.net",
+        "r39@example.net",
+        "r40@example.net",
+        "r41@example.net",
+        "r42@example.net",
+        "r43@example.net",
+        "r44@example.net",
+        "r45@example.net",
+        "r46@example.net",
+        "r47@example.net",
+        "r48@example.net",
+        "r49@example.net",
+        "r0@EXAMPLE.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": true,
+    "recipients": [
+      "r0@example.net",
+      "r1@example.net",
+      "r2@example.net",
+      "r3@example.net",
+      "r4@example.net",
+      "r5@example.net",
+      "r6@example.net",
+      "r7@example.net",
+      "r8@example.net",
+      "r9@example.net",
+      "r10@example.net",
+      "r11@example.net",
+      "r12@example.net",
+      "r13@example.net",
+      "r14@example.net",
+      "r15@example.net",
+      "r16@example.net",
+      "r17@example.net",
+      "r18@example.net",
+      "r19@example.net",
+      "r20@example.net",
+      "r21@example.net",
+      "r22@example.net",
+      "r23@example.net",
+      "r24@example.net",
+      "r25@example.net",
+      "r26@example.net",
+      "r27@example.net",
+      "r28@example.net",
+      "r29@example.net",
+      "r30@example.net",
+      "r31@example.net",
+      "r32@example.net",
+      "r33@example.net",
+      "r34@example.net",
+      "r35@example.net",
+      "r36@example.net",
+      "r37@example.net",
+      "r38@example.net",
+      "r39@example.net",
+      "r40@example.net",
+      "r41@example.net",
+      "r42@example.net",
+      "r43@example.net",
+      "r44@example.net",
+      "r45@example.net",
+      "r46@example.net",
+      "r47@example.net",
+      "r48@example.net",
+      "r49@example.net"
+    ]
+  },
+  {
+    "name": "the first place wins, the domain in any case",
+    "message": {
+      "to": [
+        "b@example.net",
+        "B@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "cc": [
+        "b@EXAMPLE.NET",
+        "c@example.net"
+      ],
+      "bcc": [
+        "c@example.net",
+        "b@example.net"
+      ]
+    },
+    "valid": true,
+    "recipients": [
+      "b@example.net",
+      "B@example.net",
+      "c@example.net"
+    ]
+  },
+  {
+    "name": "a bad address in to",
+    "message": {
+      "to": [
+        "b@example.net",
+        "nobody"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "a bad address in cc",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "cc": [
+        "nobody"
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a bad address in bcc",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "bcc": [
+        "nobody"
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a bad from",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "from": "nobody"
+    },
+    "valid": false
+  },
+  {
+    "name": "a bad reply to",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "replyTo": "nobody"
+    },
+    "valid": false
+  },
+  {
+    "name": "reply to with a name",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "replyTo": "Help <h@example.com>"
+    },
+    "valid": true
+  },
+  {
+    "name": "CR LF in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\r\nBcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\r\nb",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\r\nb.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\r\nb"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\r\n": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\r\n",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "CR LF in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\r\nb",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\nBcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\nb",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\nb.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\nb"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\n": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\n",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "LF in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\nb",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\rBcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\rb",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\rb.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\rb"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\r": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\r",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "CR in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\rb",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\u0000Bcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\u0000b",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\u0000b.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\u0000b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\u0000": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\u0000",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "NUL in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\u0000b",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\tBcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\tb",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\tb.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\tb"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\t": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\t",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "tab in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\tb",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\u007fBcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\u007fb",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\u007fb.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\u007fb"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\u007f": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\u007f",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "DEL in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\u007fb",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in the subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "a\u0085Bcc: x@example.net",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in a name",
+    "message": {
+      "to": [
+        {
+          "name": "a\u0085b",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in the name of a file",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a\u0085b.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in the value of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "a\u0085b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in the name of a header",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A\u0085": "b"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in a content type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentType": "text/plain\u0085",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a C1 control in a content id",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "contentId": "a\u0085b",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the header From",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "From": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header to",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "to": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header CC",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "CC": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Bcc",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Bcc": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Reply-To",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Reply-To": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Sender",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Sender": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Subject",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Subject": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Date",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Date": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Message-ID",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Message-ID": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Return-Path",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Return-Path": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Received",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Received": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header MIME-Version",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "MIME-Version": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Content-Type",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Content-Type": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header content-transfer-encoding",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "content-transfer-encoding": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Content-X",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Content-X": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header DKIM-Signature",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "DKIM-Signature": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Authentication-Results",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Authentication-Results": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header ARC-Seal",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "ARC-Seal": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-SMTPAPI",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-SMTPAPI": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-SES-Configuration-Set",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-SES-Configuration-Set": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Mailgun-Tag",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Mailgun-Tag": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-PM-Message-Stream",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-PM-Message-Stream": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-MJ-CustomID",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-MJ-CustomID": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Mailjet-Campaign",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Mailjet-Campaign": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Mailin-custom",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Mailin-custom": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Sib-Sandbox",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Sib-Sandbox": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-MailerSend-Tags",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-MailerSend-Tags": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Smtp2go-Tag",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Smtp2go-Tag": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-MSYS-API",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-MSYS-API": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-MC-Tags",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-MC-Tags": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header Resend-Idempotency-Key",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "Resend-Idempotency-Key": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header X-Mailculvert-Class",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Mailculvert-Class": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "other headers",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Order": "42",
+        "List-Unsubscribe": "<https://example.com/u?a=1>",
+        "References": "<1@example.com> <2@example.com>",
+        "In-Reply-To": "<1@example.com>",
+        "X-Tomato": "1",
+        "X-Empty": "",
+        "Precedence": "bulk"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "the header name \"\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header name \"X A\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X A": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header name \"X:A\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X:A": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header name \"X-\\u00dc\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-\u00dc": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header name \"X(A)\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X(A)": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "the header name \"X-A \"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A ": "x"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "a header value that is not ASCII",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": "\u00fc"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "every sign that a header value may have",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-A": " !\"#$%&'()*+,-./0:;<=>?@A[\\]^_`a{|}~"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "25 000 000 bytes of files",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a",
+          "content": {
+            "size": 24000000
+          }
+        },
+        {
+          "filename": "b",
+          "content": {
+            "size": 1000000
+          }
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "one byte more",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a",
+          "content": {
+            "size": 24000000
+          }
+        },
+        {
+          "filename": "b",
+          "content": {
+            "size": 1000001
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a file without a name",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a name of 255 bytes",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "a name of 256 bytes",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a name of 128 characters and 256 bytes",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "a name with letters of the world",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "\u8acb\u6c42\u66f8 \"1\"; a\\b.pdf",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type application/pdf",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "application/pdf"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type image/svg+xml",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "image/svg+xml"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type application/vnd.ms-excel",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "application/vnd.ms-excel"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type text/calendar; charset=utf-8; method=REQUEST",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/calendar; charset=utf-8; method=REQUEST"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type text/plain;charset=\"utf-8\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/plain;charset=\"utf-8\""
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the type \"\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": ""
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"pdf\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "pdf"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"a/\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "a/"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"/b\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "/b"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"a/b/c\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "a/b/c"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"a /b\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "a /b"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"text/plain;\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/plain;"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"text/plain; charset\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/plain; charset"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"message/rfc822\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "message/rfc822"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"Multipart/mixed\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "Multipart/mixed"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"text/\\\"x\\\"\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/\"x\""
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the type \"t\\u00ebxt/plain\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "t\u00ebxt/plain"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id logo",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "logo"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the content id logo@example.com",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "logo@example.com"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the content id a.b-c_d+1",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "a.b-c_d+1"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "the content id \"\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": ""
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id \"a b\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "a b"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id \"<a@b>\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "<a@b>"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id \"a\\\"b\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "a\"b"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id \"\\u00fc\"",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "\u00fc"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the content id \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "valid": false
+  },
+  {
+    "name": "the shortest key",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": "a"
+    },
+    "valid": true
+  },
+  {
+    "name": "the longest key",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    },
+    "valid": true
+  },
+  {
+    "name": "an empty key",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": ""
+    },
+    "valid": false
+  },
+  {
+    "name": "a key of 257 characters",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "valid": false
+  },
+  {
+    "name": "a space in the key",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": "a b"
+    },
+    "valid": false
+  },
+  {
+    "name": "a key that is not ASCII",
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "idempotencyKey": "\u00fc"
+    },
+    "valid": false
+  }
+]

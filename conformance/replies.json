@@ -1,0 +1,296 @@
+[
+  {
+    "name": "one line",
+    "lines": [
+      "250 OK"
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": "OK"
+    }
+  },
+  {
+    "name": "only a code",
+    "lines": [
+      "250"
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": ""
+    }
+  },
+  {
+    "name": "a code and a space",
+    "lines": [
+      "250 "
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": ""
+    }
+  },
+  {
+    "name": "an enhanced code",
+    "lines": [
+      "550 5.1.1 No such user"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.1.1",
+      "text": "No such user"
+    }
+  },
+  {
+    "name": "an enhanced code and nothing else",
+    "lines": [
+      "550 5.7.1"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.7.1",
+      "text": ""
+    }
+  },
+  {
+    "name": "the enhanced code is taken out of every line",
+    "lines": [
+      "535-5.7.8 Username and Password not accepted. For more information, go to",
+      "535 5.7.8  https://support.example.com/mail"
+    ],
+    "expect": {
+      "code": 535,
+      "enhanced": "5.7.8",
+      "text": "Username and Password not accepted. For more information, go to\nhttps://support.example.com/mail"
+    }
+  },
+  {
+    "name": "only a later line has an enhanced code",
+    "lines": [
+      "550-Refused",
+      "550 5.7.1 Not yours"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.7.1",
+      "text": "Refused\nNot yours"
+    }
+  },
+  {
+    "name": "the first of two enhanced codes counts, and neither stays in the text",
+    "lines": [
+      "550-5.7.1 a",
+      "550 5.1.1 b"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.7.1",
+      "text": "a\nb"
+    }
+  },
+  {
+    "name": "an enhanced code of another class is text",
+    "lines": [
+      "550 4.7.1 odd"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "",
+      "text": "4.7.1 odd"
+    }
+  },
+  {
+    "name": "an enhanced code of another class does not hide the right one",
+    "lines": [
+      "550-4.7.1 odd",
+      "550 5.7.1 right"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.7.1",
+      "text": "4.7.1 odd\nright"
+    }
+  },
+  {
+    "name": "three digits in each part",
+    "lines": [
+      "550 5.100.200 x"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.100.200",
+      "text": "x"
+    }
+  },
+  {
+    "name": "four digits are too many",
+    "lines": [
+      "550 5.7.1000 x"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "",
+      "text": "5.7.1000 x"
+    }
+  },
+  {
+    "name": "two parts are too few",
+    "lines": [
+      "550 5.7 x"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "",
+      "text": "5.7 x"
+    }
+  },
+  {
+    "name": "an address is not an enhanced code",
+    "lines": [
+      "554 5.7.1.2 blocked"
+    ],
+    "expect": {
+      "code": 554,
+      "enhanced": "",
+      "text": "5.7.1.2 blocked"
+    }
+  },
+  {
+    "name": "a sign behind the enhanced code",
+    "lines": [
+      "550 5.7.1: x"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "",
+      "text": "5.7.1: x"
+    }
+  },
+  {
+    "name": "an enhanced code later in the line",
+    "lines": [
+      "550 Error 5.7.1 x"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "",
+      "text": "Error 5.7.1 x"
+    }
+  },
+  {
+    "name": "empty lines in the middle stay",
+    "lines": [
+      "250-hello",
+      "250-",
+      "250 SIZE 1000"
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": "hello\n\nSIZE 1000"
+    }
+  },
+  {
+    "name": "empty lines at the ends go",
+    "lines": [
+      "250-",
+      "250-x",
+      "250 "
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": "x"
+    }
+  },
+  {
+    "name": "a last line of only a code",
+    "lines": [
+      "250-x",
+      "250"
+    ],
+    "expect": {
+      "code": 250,
+      "enhanced": "",
+      "text": "x"
+    }
+  },
+  {
+    "name": "letters of the world",
+    "lines": [
+      "550 5.2.2 Postfach voll \u2013 sp\u00e4ter"
+    ],
+    "expect": {
+      "code": 550,
+      "enhanced": "5.2.2",
+      "text": "Postfach voll \u2013 sp\u00e4ter"
+    }
+  },
+  {
+    "name": "the codes of the lines differ",
+    "lines": [
+      "250-a",
+      "550 b"
+    ],
+    "expect": null
+  },
+  {
+    "name": "no code",
+    "lines": [
+      "hello"
+    ],
+    "expect": null
+  },
+  {
+    "name": "an empty line",
+    "lines": [
+      ""
+    ],
+    "expect": null
+  },
+  {
+    "name": "two digits",
+    "lines": [
+      "25 x"
+    ],
+    "expect": null
+  },
+  {
+    "name": "four digits",
+    "lines": [
+      "2500 x"
+    ],
+    "expect": null
+  },
+  {
+    "name": "a code that is too small",
+    "lines": [
+      "150 x"
+    ],
+    "expect": null
+  },
+  {
+    "name": "a code that is too large",
+    "lines": [
+      "650 x"
+    ],
+    "expect": null
+  },
+  {
+    "name": "another sign behind the code",
+    "lines": [
+      "550_x"
+    ],
+    "expect": null
+  },
+  {
+    "name": "a second line without a code",
+    "lines": [
+      "250-a",
+      "b"
+    ],
+    "expect": null
+  }
+]

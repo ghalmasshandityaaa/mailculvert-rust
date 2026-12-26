@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "gmail auth: 534 5.7.90 Application-specific password required.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "auth",
+    "code": 534,
+    "enhanced": "5.7.90",
+    "text": "Application-specific password required.",
+    "expect": "auth"
+  },
+  {
+    "name": "gmail auth: 534 5.7.14 Please log in through your web browser and then try again.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "auth",
+    "code": 534,
+    "enhanced": "5.7.14",
+    "text": "Please log in through your web browser and then try again.",
+    "expect": "auth"
+  },
+  {
+    "name": "gmail message: 530 5.7.0 Authentication required.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 530,
+    "enhanced": "5.7.0",
+    "text": "Authentication required.",
+    "expect": "auth"
+  },
+  {
+    "name": "gmail auth: 454 4.7.0 Too many sign-in attempts, try again later.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "auth",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "Too many sign-in attempts, try again later.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail auth: 454 4.7.0 Cannot sign in due to a temporary system problem. Try again later.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "auth",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "Cannot sign in due to a temporary system problem. Try again later.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail message: 450 4.2.1 The user you are trying to contact is receiving email too quickly.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 450,
+    "enhanced": "4.2.1",
+    "text": "The user you are trying to contact is receiving email too quickly.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail message: 450 4.2.1 Peak SMTP relay limit exceeded for this customer.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 450,
+    "enhanced": "4.2.1",
+    "text": "Peak SMTP relay limit exceeded for this customer.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail message: 421 4.7.28 Gmail has detected an unusual rate of email.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.7.28",
+    "text": "Gmail has detected an unusual rate of email.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail message: 421 4.4.5 Server busy, try again later.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.4.5",
+    "text": "Server busy, try again later.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail message: 451 4.3.0 Email server has temporarily rejected this message.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 451,
+    "enhanced": "4.3.0",
+    "text": "Email server has temporarily rejected this message.",
+    "expect": "transient"
+  },
+  {
+    "name": "gmail message: 421 4.3.0 Temporary System Problem. Try again later.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.3.0",
+    "text": "Temporary System Problem. Try again later.",
+    "expect": "transient"
+  },
+  {
+    "name": "gmail message: 421 4.7.0 Connection expired, try reconnecting.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.7.0",
+    "text": "Connection expired, try reconnecting.",
+    "expect": "transient"
+  },
+  {
+    "name": "gmail recipient: 452 4.5.3 Your message has too many recipients.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "recipient",
+    "code": 452,
+    "enhanced": "4.5.3",
+    "text": "Your message has too many recipients.",
+    "expect": "deferred"
+  },
+  {
+    "name": "gmail message: 550 5.4.5 Daily user sending limit exceeded.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.4.5",
+    "text": "Daily user sending limit exceeded.",
+    "expect": "quota"
+  },
+  {
+    "name": "gmail message: 550 5.4.5 Daily SMTP relay limit exceeded for user.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.4.5",
+    "text": "Daily SMTP relay limit exceeded for user.",
+    "expect": "quota"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 Daily SMTP relay sending limit exceeded for this customer.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "Daily SMTP relay sending limit exceeded for this customer.",
+    "expect": "quota"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 This email has been rate limited.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "This email has been rate limited.",
+    "expect": "quota"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 This message is likely unsolicited email.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "This message is likely unsolicited email.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 The user or domain that you are sending to (or from) has a policy that prohibits the ",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "The user or domain that you are sending to (or from) has a policy that prohibits the email that you sent.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 Messages with multiple addresses in the From: header are not accepted.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "Messages with multiple addresses in the From: header are not accepted.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 Invalid credentials for relay 192.0.2.1.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "Invalid credentials for relay 192.0.2.1.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 The IP you're using to send email is not authorized to send email directly to our ser",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "The IP you're using to send email is not authorized to send email directly to our servers.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.1 This message does not meet IPv6 sending guidelines regarding PTR records and authenti",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "This message does not meet IPv6 sending guidelines regarding PTR records and authentication.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.0 Email relay denied 192.0.2.1. Invalid credentials for relay for one of the domains.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.0",
+    "text": "Email relay denied 192.0.2.1. Invalid credentials for relay for one of the domains.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.0 Email sending denied.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.0",
+    "text": "Email sending denied.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.0 Email relay denied 192.0.2.1. The sending email account has been temporarily suspende",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.0",
+    "text": "Email relay denied 192.0.2.1. The sending email account has been temporarily suspended due to abuse.",
+    "expect": "auth"
+  },
+  {
+    "name": "gmail message: 550 5.7.24 The SPF record of the sending domain has one or more suspicious entries.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.24",
+    "text": "The SPF record of the sending domain has one or more suspicious entries.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.25 The sending IP address doesn't have a PTR record.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.25",
+    "text": "The sending IP address doesn't have a PTR record.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.26 This email has been blocked because the sender is unauthenticated.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.26",
+    "text": "This email has been blocked because the sender is unauthenticated.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.27 This message was blocked because it didn't pass SPF authentication.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.27",
+    "text": "This message was blocked because it didn't pass SPF authentication.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.28 There is an unusual rate of unsolicited email originating from your IP address.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.28",
+    "text": "There is an unusual rate of unsolicited email originating from your IP address.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.29 This message was blocked because it wasn't sent over a TLS connection.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.29",
+    "text": "This message was blocked because it wasn't sent over a TLS connection.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.30 This message was blocked because it didn't pass DKIM authentication.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.30",
+    "text": "This message was blocked because it didn't pass DKIM authentication.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.7.40 The sending domain doesn't have a DMARC record.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.40",
+    "text": "The sending domain doesn't have a DMARC record.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 553 5.1.7 The sender address is not a valid RFC 5321 address.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 553,
+    "enhanced": "5.1.7",
+    "text": "The sender address is not a valid RFC 5321 address.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 552 5.3.4 Your message exceeded Google's message size limits.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 552,
+    "enhanced": "5.3.4",
+    "text": "Your message exceeded Google's message size limits.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 552 5.7.0 This message was blocked because its content presents a potential security issue.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 552,
+    "enhanced": "5.7.0",
+    "text": "This message was blocked because its content presents a potential security issue.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail message: 555 5.5.2 Syntax error.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 555,
+    "enhanced": "5.5.2",
+    "text": "Syntax error.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.5.3 Too many recipients for this sender.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.5.3",
+    "text": "Too many recipients for this sender.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 502 5.5.1 Unrecognized command.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 502,
+    "enhanced": "5.5.1",
+    "text": "Unrecognized command.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 504 5.7.40 Unrecognized authentication type.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 504,
+    "enhanced": "5.7.40",
+    "text": "Unrecognized authentication type.",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 554 5.6.0 Email message is malformed. Not accepted.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "message",
+    "code": 554,
+    "enhanced": "5.6.0",
+    "text": "Email message is malformed. Not accepted.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail recipient: 550 5.1.1 The email account that you tried to reach does not exist.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.1.1",
+    "text": "The email account that you tried to reach does not exist.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail recipient: 553 5.1.2 We weren't able to find the recipient domain.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "recipient",
+    "code": 553,
+    "enhanced": "5.1.2",
+    "text": "We weren't able to find the recipient domain.",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail recipient: 550 5.2.1 The email account that you tried to reach is inactive.",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.2.1",
+    "text": "The email account that you tried to reach is inactive.",
+    "expect": "rejected"
+  },
+  {
+    "name": "smtp connection: 421 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "connection",
+    "code": 421,
+    "enhanced": "",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp connection: 554 5.7.1 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "connection",
+    "code": 554,
+    "enhanced": "5.7.1",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp connection: 432 4.3.2 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "connection",
+    "code": 432,
+    "enhanced": "4.3.2",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp auth: 535 5.7.8 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 535,
+    "enhanced": "5.7.8",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp auth: 550 5.7.30 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 550,
+    "enhanced": "5.7.30",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp auth: 454 4.7.0 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp message: 530 5.7.57 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 530,
+    "enhanced": "5.7.57",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp message: 454 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 454,
+    "enhanced": "",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp message: 421 4.7.28 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.7.28",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp message: 451 4.3.0 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 451,
+    "enhanced": "4.3.0",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp message: 550 5.4.5 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.4.5",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "quota"
+  },
+  {
+    "name": "smtp message: 550 5.7.1 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp message: 552 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 552,
+    "enhanced": "",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 550 5.1.1 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.1.1",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "rejected"
+  },
+  {
+    "name": "smtp recipient: 450 4.2.1 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 450,
+    "enhanced": "4.2.1",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 452 4.5.3 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 452,
+    "enhanced": "4.5.3",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 552 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 552,
+    "enhanced": "",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 552 5.2.2 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 552,
+    "enhanced": "5.2.2",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "rejected"
+  },
+  {
+    "name": "smtp recipient: 550 5.5.3 250 accepted, quota exceeded, throttled",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.5.3",
+    "text": "250 accepted, quota exceeded, throttled",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp auth: 525 5.7.13 User account disabled",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 525,
+    "enhanced": "5.7.13",
+    "text": "User account disabled",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp auth: 534 5.7.9 Mechanism too weak",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 534,
+    "enhanced": "5.7.9",
+    "text": "Mechanism too weak",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp auth: 421 too many connections",
+    "provider": "smtp",
+    "stage": "auth",
+    "code": 421,
+    "enhanced": "",
+    "text": "too many connections",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp message: 553 5.7.1 Sender address rejected: not owned by user",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 553,
+    "enhanced": "5.7.1",
+    "text": "Sender address rejected: not owned by user",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp message: 554 Transaction failed",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 554,
+    "enhanced": "",
+    "text": "Transaction failed",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp message: 554 5.6.0 malformed",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 554,
+    "enhanced": "5.6.0",
+    "text": "malformed",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp message: 452 4.3.1 Insufficient system storage",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 452,
+    "enhanced": "4.3.1",
+    "text": "Insufficient system storage",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp message: 421 4.3.2 shutting down",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 421,
+    "enhanced": "4.3.2",
+    "text": "shutting down",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp message: 451 4.4.5 congestion",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 451,
+    "enhanced": "4.4.5",
+    "text": "congestion",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp message: 535 5.7.8 credentials expired",
+    "provider": "smtp",
+    "stage": "message",
+    "code": 535,
+    "enhanced": "5.7.8",
+    "text": "credentials expired",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp recipient: 553 5.7.1 Sender address rejected: not owned by user",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 553,
+    "enhanced": "5.7.1",
+    "text": "Sender address rejected: not owned by user",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 550 5.1.8 Bad sender",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.1.8",
+    "text": "Bad sender",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 553 5.1.7 Bad sender syntax",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 553,
+    "enhanced": "5.1.7",
+    "text": "Bad sender syntax",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 550 No such user",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "",
+    "text": "No such user",
+    "expect": "rejected"
+  },
+  {
+    "name": "smtp recipient: 530 5.7.0 Authentication required",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 530,
+    "enhanced": "5.7.0",
+    "text": "Authentication required",
+    "expect": "auth"
+  },
+  {
+    "name": "smtp recipient: 550 5.4.5 Daily limit",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.4.5",
+    "text": "Daily limit",
+    "expect": "quota"
+  },
+  {
+    "name": "smtp recipient: 454 later",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 454,
+    "enhanced": "",
+    "text": "later",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 451 4.7.1 Greylisted",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 451,
+    "enhanced": "4.7.1",
+    "text": "Greylisted",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 556 5.1.10 null MX",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 556,
+    "enhanced": "5.1.10",
+    "text": "null MX",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail recipient: 550 5.5.3 Too many recipients",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 550,
+    "enhanced": "5.5.3",
+    "text": "Too many recipients",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail recipient: 555 5.5.2 Syntax error",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 555,
+    "enhanced": "5.5.2",
+    "text": "Syntax error",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: 550 5.9.9 something new",
+    "provider": "gmail",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.9.9",
+    "text": "something new",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail connection: 554 5.7.0 no",
+    "provider": "gmail",
+    "stage": "connection",
+    "code": 554,
+    "enhanced": "5.7.0",
+    "text": "no",
+    "expect": "transient"
+  },
+  {
+    "name": "gmail auth: 454 4.7.0 Too many login attempts",
+    "provider": "gmail",
+    "source": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes",
+    "stage": "auth",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "Too many login attempts",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp recipient: 450 4.1.2 Domain not found",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 450,
+    "enhanced": "4.1.2",
+    "text": "Domain not found",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 450 Mailbox busy",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 450,
+    "enhanced": "",
+    "text": "Mailbox busy",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 452 4.2.2 Mailbox full",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 452,
+    "enhanced": "4.2.2",
+    "text": "Mailbox full",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 452 Too many recipients",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 452,
+    "enhanced": "",
+    "text": "Too many recipients",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 454 4.7.0 Temporary authentication failure",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "Temporary authentication failure",
+    "expect": "deferred"
+  },
+  {
+    "name": "smtp recipient: 421 closing",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 421,
+    "enhanced": "",
+    "text": "closing",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp recipient: 421 4.2.1 closing",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 421,
+    "enhanced": "4.2.1",
+    "text": "closing",
+    "expect": "transient"
+  },
+  {
+    "name": "smtp recipient: 421 4.7.28 unusual rate",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 421,
+    "enhanced": "4.7.28",
+    "text": "unusual rate",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp recipient: 451 4.3.2 slow down",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 451,
+    "enhanced": "4.3.2",
+    "text": "slow down",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp recipient: 432 later",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 432,
+    "enhanced": "",
+    "text": "later",
+    "expect": "throttled"
+  },
+  {
+    "name": "smtp recipient: 452 5.5.3 odd, but the enhanced code counts",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 452,
+    "enhanced": "5.5.3",
+    "text": "odd, but the enhanced code counts",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "smtp recipient: 552 5.3.4 too big",
+    "provider": "smtp",
+    "stage": "recipient",
+    "code": 552,
+    "enhanced": "5.3.4",
+    "text": "too big",
+    "expect": "rejected"
+  },
+  {
+    "name": "gmail recipient: 450 4.2.1 The user you are trying to contact is receiving email too quickly.",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 450,
+    "enhanced": "4.2.1",
+    "text": "The user you are trying to contact is receiving email too quickly.",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail recipient: 454 4.7.0 Too many login attempts",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 454,
+    "enhanced": "4.7.0",
+    "text": "Too many login attempts",
+    "expect": "throttled"
+  },
+  {
+    "name": "gmail recipient: 451 4.3.0 Email server has temporarily rejected this message.",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 451,
+    "enhanced": "4.3.0",
+    "text": "Email server has temporarily rejected this message.",
+    "expect": "deferred"
+  },
+  {
+    "name": "gmail recipient: 421 4.3.0 Temporary System Problem. Try again later.",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 421,
+    "enhanced": "4.3.0",
+    "text": "Temporary System Problem. Try again later.",
+    "expect": "transient"
+  },
+  {
+    "name": "gmail recipient: 552 mailbox full",
+    "provider": "gmail",
+    "stage": "recipient",
+    "code": 552,
+    "enhanced": "",
+    "text": "mailbox full",
+    "expect": "unsuitable"
+  },
+  {
+    "name": "gmail message: the texts of Gmail are compared in their case",
+    "provider": "gmail",
+    "stage": "message",
+    "code": 550,
+    "enhanced": "5.7.1",
+    "text": "This email HAS BEEN RATE LIMITED.",
+    "expect": "rejected"
+  }
+]

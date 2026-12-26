@@ -1,0 +1,6579 @@
+[
+  {
+    "name": "resend: accepted",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\":\"49a3999c-0ce1-4ea6-ab68-afcd6dc2e794\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 429 rate_limit_exceeded Too many requests. Please limit the number of requests per s",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"statusCode\":429,\"name\":\"rate_limit_exceeded\",\"message\":\"Too many requests. Please limit the number of requests per second.\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 429 daily_quota_exceeded You have exceeded your daily email sending quota.",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"statusCode\":429,\"name\":\"daily_quota_exceeded\",\"message\":\"You have exceeded your daily email sending quota.\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 429 monthly_quota_exceeded You have exceeded your monthly email sending quota.",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"statusCode\":429,\"name\":\"monthly_quota_exceeded\",\"message\":\"You have exceeded your monthly email sending quota.\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 401 missing_api_key Missing API Key",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"statusCode\":401,\"name\":\"missing_api_key\",\"message\":\"Missing API Key\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 401 validation_error API key is invalid",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"statusCode\":401,\"name\":\"validation_error\",\"message\":\"API key is invalid\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 400 validation_error API key is invalid",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"statusCode\":400,\"name\":\"validation_error\",\"message\":\"API key is invalid\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 restricted_api_key API key is not active",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"statusCode\":403,\"name\":\"restricted_api_key\",\"message\":\"API key is not active\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 suspended_api_key This API key is suspended",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"statusCode\":403,\"name\":\"suspended_api_key\",\"message\":\"This API key is suspended\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 validation_error The `domain.com` domain is not verified. Please, add and ver",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"statusCode\":403,\"name\":\"validation_error\",\"message\":\"The `domain.com` domain is not verified. Please, add and verify your domain.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 validation_error You can only send testing emails to your own email address",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"statusCode\":403,\"name\":\"validation_error\",\"message\":\"You can only send testing emails to your own email address\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 400 validation_error An error was found with one or more fields in the request.",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"statusCode\":400,\"name\":\"validation_error\",\"message\":\"An error was found with one or more fields in the request.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 422 missing_required_field The request body is missing one or more required fields.",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"statusCode\":422,\"name\":\"missing_required_field\",\"message\":\"The request body is missing one or more required fields.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 409 concurrent_idempotent_requests There is another request in progress with the same idempoten",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 409,
+    "headers": {},
+    "body": "{\"statusCode\":409,\"name\":\"concurrent_idempotent_requests\",\"message\":\"There is another request in progress with the same idempotency key.\"}",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 409 invalid_idempotent_request This idempotency key has been used with this HTTP method and",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 409,
+    "headers": {},
+    "body": "{\"statusCode\":409,\"name\":\"invalid_idempotent_request\",\"message\":\"This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 500 application_error An unexpected error occurred.",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"statusCode\":500,\"name\":\"application_error\",\"message\":\"An unexpected error occurred.\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 503 service_unavailable API is temporarily unavailable",
+    "provider": "resend",
+    "source": "https://resend.com/docs/api-reference/errors.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "{\"statusCode\":503,\"name\":\"service_unavailable\",\"message\":\"API is temporarily unavailable\"}",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a success without its message ID",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\":\"\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a success that is not JSON",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a success with an empty body",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a success whose JSON is no object",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: another 2xx than the documented one",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"id\":\"49a3999c-0ce1-4ea6-ab68-afcd6dc2e794\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 500 from a gateway in between",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 502 from a gateway in between",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 504 from a gateway in between",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 501",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 503 without a body",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 503 with Retry-After, which is read",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a redirect is not followed",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 408",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 401 without a body",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 without a body",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 429 without a body",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 429 with Retry-After",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a refusal that nobody documented",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a status alone, because the body broke off",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: a success whose body broke off",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: Retry-After is at most a day",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "100000"
+    },
+    "body": "{\"name\":\"daily_quota_exceeded\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": 86400,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: Retry-After as a date is not read",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "Sat, 26 Dec 2026 10:00:00 GMT"
+    },
+    "body": "{\"name\":\"daily_quota_exceeded\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: Retry-After 0 says nothing",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "0"
+    },
+    "body": "{\"name\":\"rate_limit_exceeded\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: Retry-After of a success is not told",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {
+      "retry-after": "5"
+    },
+    "body": "{\"id\":\"49a3999c\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "49a3999c",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: the status counts as well as the name",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"name\":\"rate_limit_exceeded\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: an attachment type that it does not take",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"statusCode\":422,\"name\":\"invalid_attachment\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "resend: 403 for a request without a user agent",
+    "provider": "resend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "error code: 1010",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: accepted",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": "{\"messageId\":\"<201798300811.5787683@relay.domain.com>\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "201798300811.5787683@relay.domain.com",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 invalid_parameter Invalid email address",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/docs/how-it-works.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"invalid_parameter\",\"message\":\"Invalid email address\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 invalid_parameter sender is not valid",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"invalid_parameter\",\"message\":\"sender is not valid\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 missing_parameter",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"missing_parameter\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 out_of_range",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"out_of_range\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 bad_request",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"bad_request\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 404 document_not_found",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 404,
+    "headers": {},
+    "body": "{\"code\":\"document_not_found\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 405 method_not_allowed",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 405,
+    "headers": {},
+    "body": "{\"code\":\"method_not_allowed\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 406 not_acceptable",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 406,
+    "headers": {},
+    "body": "{\"code\":\"not_acceptable\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 401 unauthorized",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"code\":\"unauthorized\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 403 permission_denied",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"code\":\"permission_denied\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 account_under_validation",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"account_under_validation\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 402 not_enough_credits",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 402,
+    "headers": {},
+    "body": "{\"code\":\"not_enough_credits\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 duplicate_request",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"duplicate_request\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 duplicate_parameter",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"duplicate_parameter\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 400 Request already processed",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/reference/send-transac-email.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"Request already processed\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 429 too_many_requests",
+    "provider": "brevo",
+    "source": "https://developers.brevo.com/docs/api-limits",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"code\":\"too_many_requests\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a success without its message ID",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": "{\"messageIds\":[]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a success that is not JSON",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a success with an empty body",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a success whose JSON is no object",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: another 2xx than the documented one",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"messageId\":\"<201798300811.5787683@relay.domain.com>\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 500 from a gateway in between",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 502 from a gateway in between",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 504 from a gateway in between",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 501",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 503 without a body",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 503 with Retry-After, which is read",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a redirect is not followed",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 408",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 401 without a body",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 403 without a body",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 429 without a body",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: 429 with Retry-After",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a refusal that nobody documented",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a status alone, because the body broke off",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a success whose body broke off",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 201,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: its own header tells when to come back",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "x-sib-ratelimit-reset": "30",
+      "retry-after": "99"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a sender that is not known",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"code\":\"invalid_parameter\",\"message\":\"Sender john@example.com is not valid\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: an answer for scheduled mail",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {},
+    "body": "{\"messageId\":\"<1@relay.domain.com>\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "brevo: a code with a server error",
+    "provider": "brevo",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"code\":\"invalid_parameter\",\"message\":\"x\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: accepted",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"passenger1@mailjet.com\",\"MessageUUID\":\"123\",\"MessageID\":456,\"MessageHref\":\"https://api.mailjet.com/v3/message/456\"}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "456",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0002 Malformed JSON, please review the syntax and properties type",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorIdentifier\":\"06df1144-c6f3-4ca7-8885-7ec5d4344113\",\"ErrorCode\":\"mj-0002\",\"ErrorMessage\":\"Malformed JSON, please review the syntax and properties types.\",\"StatusCode\":400}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0004 Type mismatch. Expected type \\",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorIdentifier\":\"f987008f-251a-4dff-8ffc-40f1583ad7bc\",\"ErrorCode\":\"mj-0004\",\"StatusCode\":400,\"ErrorMessage\":\"Type mismatch. Expected type \\\"array of emails\\\".\",\"ErrorRelatedTo\":[\"HTMLPart\",\"TemplateID\"]},{\"ErrorIdentifier\":\"8e28ac9c-1fd7-41ad-825f-1d60bc459189\",\"ErrorCode\":\"mj-0005\",\"StatusCode\":400,\"ErrorMessage\":\"The To is mandatory but missing from the input\",\"ErrorRelatedTo\":[\"To\"]}]}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0003 a mandatory property is missing",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0003\",\"ErrorMessage\":\"a mandatory property is missing\"}]}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0007 an empty array is provided that cannot be empty",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0007\",\"ErrorMessage\":\"an empty array is provided that cannot be empty\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0012 an empty string value is provided",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0012\",\"ErrorMessage\":\"an empty string value is provided\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0013 the email address format is invalid",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"the email address format is invalid\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0003 none of the HTML, Text, TemplateID properties are provided",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0003\",\"ErrorMessage\":\"none of the HTML, Text, TemplateID properties are provided\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0004 duplicated content",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0004\",\"ErrorMessage\":\"duplicated content\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0010 the API key can't send the provided template",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0010\",\"ErrorMessage\":\"the API key can't send the provided template\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0012 DeduplicateCampaign without CustomCampaign",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0012\",\"ErrorMessage\":\"DeduplicateCampaign without CustomCampaign\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0016 TemplateLanguage value is missing",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0016\",\"ErrorMessage\":\"TemplateLanguage value is missing\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0006 more than the maximum allowed number of characters",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0006\",\"ErrorMessage\":\"more than the maximum allowed number of characters\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0008 more than the maximum allowed number of elements",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0008\",\"ErrorMessage\":\"more than the maximum allowed number of elements\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 mj-0011 the payload size is over the limit",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0011\",\"ErrorMessage\":\"the payload size is over the limit\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0011 a forbidden header is set in the Headers collection",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0011\",\"ErrorMessage\":\"a forbidden header is set in the Headers collection\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 400 send-0015 the total number of recipients is over the limit",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-0015\",\"ErrorMessage\":\"the total number of recipients is over the limit\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 401 mj-0001 API key is suspended",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0001\",\"ErrorMessage\":\"API key is suspended\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 401 mj-0015 the user did not provide valid authorization credentials",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"mj-0015\",\"ErrorMessage\":\"the user did not provide valid authorization credentials\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 403 send-0006 no permission to use a Sender header",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"send-0006\",\"ErrorMessage\":\"no permission to use a Sender header\"}]}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 403 send-0007 SenderID is not validated",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"send-0007\",\"ErrorMessage\":\"SenderID is not validated\"}]}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 403 send-0008 the sender email address is not authorized",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"send-0008\",\"ErrorMessage\":\"the sender email address is not authorized\"}]}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 403 You are not authorized to access this resource.",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/email-api-overview/status-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"ErrorMessage\":\"You are not authorized to access this resource.\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 429 The API rate limit has been reached.",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/email-api-overview/status-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"ErrorMessage\":\"The API rate limit has been reached.\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 500 {\"ErrorIdentifier\":\"D4DF574C-0C5F-45C7-BA52-7AA8E533C3DE\"}",
+    "provider": "mailjet",
+    "source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-api-errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"ErrorIdentifier\":\"D4DF574C-0C5F-45C7-BA52-7AA8E533C3DE\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a success without its message ID",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\"}]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a success that is not JSON",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a success with an empty body",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a success whose JSON is no object",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: another 2xx than the documented one",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"passenger1@mailjet.com\",\"MessageUUID\":\"123\",\"MessageID\":456,\"MessageHref\":\"https://api.mailjet.com/v3/message/456\"}]}]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 500 from a gateway in between",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 502 from a gateway in between",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 504 from a gateway in between",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 501",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 503 without a body",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 503 with Retry-After, which is read",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a redirect is not followed",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 408",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 401 without a body",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 403 without a body",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 429 without a body",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 429 with Retry-After",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a refusal that nobody documented",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a status alone, because the body broke off",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a success whose body broke off",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: 200 that has sent to some",
+    "provider": "mailjet",
+    "recipients": [
+      "a@x.test",
+      "b@x.test",
+      "c@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"A@x.test\",\"MessageID\":456}],\"Bcc\":[{\"Email\":\"c@x.test\",\"MessageID\":457}]},{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"bad\"}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "456",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "mailjet: 400 that has sent to some",
+    "provider": "mailjet",
+    "recipients": [
+      "a@x.test",
+      "b@x.test",
+      "c@x.test"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"A@x.test\",\"MessageID\":456}],\"Bcc\":[{\"Email\":\"c@x.test\",\"MessageID\":457}]},{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"bad\"}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "456",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "mailjet: 500 that has sent to some",
+    "provider": "mailjet",
+    "recipients": [
+      "a@x.test",
+      "b@x.test",
+      "c@x.test"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"A@x.test\",\"MessageID\":456}],\"Bcc\":[{\"Email\":\"c@x.test\",\"MessageID\":457}]},{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"bad\"}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "456",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "mailjet: 400 that has sent to nobody whom we know",
+    "provider": "mailjet",
+    "recipients": [
+      "a@x.test",
+      "b@x.test",
+      "c@x.test"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"x@x.test\",\"MessageID\":1}]},{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"bad\"}]}]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: an ID of 64 bits keeps every digit",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"success\",\"To\":[{\"Email\":\"b@example.net\",\"MessageUUID\":\"u\",\"MessageID\": 1152921504606846977}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "1152921504606846977",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: a reason that does not end the message wins",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"x\"},{\"ErrorCode\":\"mj-0011\",\"ErrorMessage\":\"y\"}]}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: no answer is documented for a spent allowance; an unknown code is no quota",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"ErrorCode\":\"send-9999\",\"ErrorMessage\":\"quota exceeded\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailjet: an error with the status of a success",
+    "provider": "mailjet",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"Messages\":[{\"Status\":\"error\",\"Errors\":[{\"ErrorCode\":\"mj-0013\",\"ErrorMessage\":\"bad\"}]}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: accepted",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"request_id\":\"aa253464-0bd0-467a-b24b-6159dcd7be60\",\"data\":{\"succeeded\":1,\"failed\":0,\"failures\":[],\"email_id\":\"1u0SwL-B9zBpi9ffUq-JAB2\"}}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "1u0SwL-B9zBpi9ffUq-JAB2",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 400 ENDPOINT_PERMISSION_DENIED You do not have permission to access this API endpoint",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/reference/send-mime-email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"request_id\":\"22e5acba-43bf-11e6-ae42-408d5cce2644\",\"data\":{\"error_code\":\"E_ApiResponseCodes.ENDPOINT_PERMISSION_DENIED\",\"error\":\"You do not have permission to access this API endpoint\"}}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 400 NON_VALIDATING_IN_PAYLOAD An error occurred processing the json data you sent with the",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"error\":\"An error occurred processing the json data you sent with the request\",\"error_code\":\"E_ApiResponseCodes.NON_VALIDATING_IN_PAYLOAD\",\"field_validation_errors\":{\"fieldname\":\"sender\",\"message\":\"The field 'sender' was expecting a valid RFC-822 formatted email field\"}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 401 empty",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 429 empty",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 400 API_EXCEPTION API key ratelimit exceeded",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/getting-started",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\",\"error\":\"API key ratelimit exceeded\"}}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 400 API_EXCEPTION Your monthly email allowance is exhausted",
+    "provider": "smtp2go",
+    "source": "https://support.smtp2go.com/hc/en-gb/articles/13990494697369",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\",\"error\":\"Your monthly email allowance is exhausted\"}}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 400 API_EXCEPTION From header sender domain not verified",
+    "provider": "smtp2go",
+    "source": "https://support.smtp2go.com/hc/en-gb/articles/13990494697369",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\",\"error\":\"From header sender domain not verified\"}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 402 API_EXCEPTION Request Failed",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 402,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\",\"error\":\"Request Failed\"}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 404 API_EXCEPTION Not Found",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 404,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\",\"error\":\"Not Found\"}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 500 API_EXCEPTION Failed to remove the single sender email",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/docs/response-codes",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"error\":\"Failed to remove the single sender email\",\"error_code\":\"E_ApiResponseCodes.API_EXCEPTION\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 200 {\"data\":{\"succeeded\":0,\"failed\":1,\"failures\":[]}}",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/reference/send-mime-email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":0,\"failed\":1,\"failures\":[]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 200",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/reference/send-mime-email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":0,\"failed\":1,\"failures\":[\"monthly email allowance\"]}}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 200 (2)",
+    "provider": "smtp2go",
+    "source": "https://developers.smtp2go.com/reference/send-mime-email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":1,\"failed\":1,\"failures\":[\"x\"],\"email_id\":\"1\"}}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success without its message ID",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"email_id\":\"1\"}}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success that is not JSON",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success with an empty body",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success whose JSON is no object",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: another 2xx than the documented one",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"request_id\":\"aa253464-0bd0-467a-b24b-6159dcd7be60\",\"data\":{\"succeeded\":1,\"failed\":0,\"failures\":[],\"email_id\":\"1u0SwL-B9zBpi9ffUq-JAB2\"}}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 500 from a gateway in between",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 502 from a gateway in between",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 504 from a gateway in between",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 501",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 503 without a body",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 503 with Retry-After, which is read",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a redirect is not followed",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 408",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 401 without a body",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 403 without a body",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 429 without a body",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 429 with Retry-After",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a refusal that nobody documented",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a status alone, because the body broke off",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success whose body broke off",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: one address that is wrong",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":0,\"failed\":1,\"failures\":[\"unroutable domain\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a wrong address among several, which it does not name",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":0,\"failed\":1,\"failures\":[\"unroutable domain\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success without an ID, as documented for MIME",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"request_id\":\"aa253464\",\"data\":{\"failed\":0,\"failures\":[],\"succeeded\":1}}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: nothing succeeded and nothing failed",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":0,\"failed\":0,\"failures\":[]}}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: a success with a failure in the list",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"data\":{\"succeeded\":1,\"failed\":0,\"failures\":[\"x\"]}}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "smtp2go: 403 without permission",
+    "provider": "smtp2go",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"data\":{\"error_code\":\"E_ApiResponseCodes.ENDPOINT_PERMISSION_DENIED\",\"error\":\"x\"}}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: accepted",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "5e42957d51f1d94a1070a733"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "5e42957d51f1d94a1070a733",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42207 The given data was invalid.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/api/v1/email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"message\":\"The given data was invalid.\",\"errors\":{\"from.email\":[\"The from.email domain must be verified in your account to send emails. #MS42207\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 429 MS42903 Your account reached its rate limit of 120 requests/min.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"message\":\"Your account reached its rate limit of 120 requests/min. #MS42903\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 429 empty",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 429 MS42901 Your account reached its API daily quota limit.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"message\":\"Your account reached its API daily quota limit. #MS42901\"}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42204 Your account reached its email usage limit.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"message\":[\"Your account reached its email usage limit. #MS42204\"]}}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42222 Your trial domain reached its email quota limit.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"message\":[\"Your trial domain reached its email quota limit. #MS42222\"]}}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42242 Your account has reached its monthly sending overage limit.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"message\":[\"Your account has reached its monthly sending overage limit. #MS42242\"]}}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 401 empty",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40301 The custom API token you're using doesn't have the required",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"The custom API token you're using doesn't have the required permissions. #MS40301\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40302 Your account's access to API/SMTP has been switched off.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Your account's access to API/SMTP has been switched off. #MS40302\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40303 Your account is not authorized to perform this action.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Your account is not authorized to perform this action. #MS40303\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40304 Your account is suspended, you can't do any more requests.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Your account is suspended, you can't do any more requests. #MS40304\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40305 Your IP address is not allowlisted.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Your IP address is not allowlisted. #MS40305\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 MS40306 Your plan doesn't allow to send bulk emails.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Your plan doesn't allow to send bulk emails. #MS40306\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42201",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"to\":[\"b is duplicated in the to recipients list. #MS42201\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42202",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"Could not validate the attached file. #MS42202\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42205",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"to\":[\"The to recipient limit is exceeded. #MS42205\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42206",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"The attachments.0.content size exceeds the threshold of 25 MB. #MS42206\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42208",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"to\":[\"The to.email must be a valid email address. #MS42208\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42209",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"subject\":[\"The subject field is required. #MS42209\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42210",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"This file type is not supported. #MS42210\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42211",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"html\":[\"You must provide one of html, text or template_id. #MS42211\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42215",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"The attachment content must be a Base64 encoded string. #MS42215\"]}}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42216",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"This feature requires a Hobby plan or higher. #MS42216\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42225",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"You have reached sandbox account unique recipients limit. #MS42225\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42226",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"Your default template domain must be verified. #MS42226\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42227 JSON contains a syntax error.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"message\":\"JSON contains a syntax error. #MS42227\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42228 JSON contains a decoding error.",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"message\":\"JSON contains a decoding error. #MS42228\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42233",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"headers\":[\"This feature requires a Professional plan or higher. #MS42233\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42235",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"This feature requires a higher plan. #MS42235\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 422 MS42208 (2)",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/api/v1/email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"errors\":{\"a\":[\"x #MS42208\"],\"from.email\":[\"x #MS42207\"]}}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 421 empty",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 421,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 503 empty",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/general",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: a success without its message ID",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: another 2xx than the documented one",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 500 from a gateway in between",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 502 from a gateway in between",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 504 from a gateway in between",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 501",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 503 without a body",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 503 with Retry-After, which is read",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: a redirect is not followed",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 408",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 401 without a body",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 403 without a body",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 429 without a body",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: 429 with Retry-After",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: a refusal that nobody documented",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: a status alone, because the body broke off",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: a success whose body broke off",
+    "provider": "mailersend",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "5e42957d51f1d94a1070a733"
+    },
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: some are suppressed",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/api/v1/email",
+    "recipients": [
+      "suppressed@recipient.com",
+      "other@x.test"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "5e"
+    },
+    "body": "{\"message\":\"There are some warnings for your request.\",\"warnings\":[{\"type\":\"SOME_SUPPRESSED\",\"warning\":\"Some of the recipients have been suppressed.\",\"recipients\":[{\"email\":\"suppressed@recipient.com\",\"name\":\"x\",\"reasons\":[\"blocklisted\"]}]}]}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "5e",
+      "retryAfter": null,
+      "rejected": [
+        "suppressed@recipient.com"
+      ]
+    }
+  },
+  {
+    "name": "mailersend: all are suppressed",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/api/v1/email",
+    "recipients": [
+      "suppressed@recipient.com",
+      "other@x.test"
+    ],
+    "status": 202,
+    "headers": {},
+    "body": "{\"message\":\"There are some warnings for your request.\",\"warnings\":[{\"type\":\"ALL_SUPPRESSED\",\"warning\":\"Some of the recipients have been suppressed.\",\"recipients\":[{\"email\":\"suppressed@recipient.com\",\"name\":\"x\",\"reasons\":[\"blocklisted\"]}]}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: some are suppressed, without an ID",
+    "provider": "mailersend",
+    "recipients": [
+      "suppressed@recipient.com",
+      "other@x.test"
+    ],
+    "status": 202,
+    "headers": {},
+    "body": "{\"message\":\"There are some warnings for your request.\",\"warnings\":[{\"type\":\"SOME_SUPPRESSED\",\"warning\":\"Some of the recipients have been suppressed.\",\"recipients\":[{\"email\":\"suppressed@recipient.com\",\"name\":\"x\",\"reasons\":[\"blocklisted\"]}]}]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailersend: sending is paused, but the message exists",
+    "provider": "mailersend",
+    "source": "https://developers.mailersend.com/api/v1/email",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "5e",
+      "x-send-paused": "true"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "5e",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: accepted",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"To\":\"b@example.net\",\"SubmittedAt\":\"2014-02-17T07:25:01.4178645-05:00\",\"MessageID\":\"0a129aee-e1cd-480d-b08d-4f48548ff48d\",\"ErrorCode\":0,\"Message\":\"OK\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "0a129aee-e1cd-480d-b08d-4f48548ff48d",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 429 Too Many Requests",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"Message\":\"Too Many Requests\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 401 10 Request does not contain a valid Server or Account token.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"ErrorCode\":10,\"Message\":\"Request does not contain a valid Server or Account token.\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 422 Invalid Server or Account.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":422,\"Message\":\"Invalid Server or Account.\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 1480 You are not authorized to send emails from your current IP a",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":1480,\"Message\":\"You are not authorized to send emails from your current IP address.\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 503 100 The Postmark API is offline for maintenance.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "{\"ErrorCode\":100,\"Message\":\"The Postmark API is offline for maintenance.\"}",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 500 101 You encountered an error that shouldn't have occurred.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"ErrorCode\":101,\"Message\":\"You encountered an error that shouldn't have occurred.\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 300 Invalid email address.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":300,\"Message\":\"Invalid email address.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 402 Invalid JSON.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":402,\"Message\":\"Invalid JSON.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 403 Invalid request field(s): 'From'.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":403,\"Message\":\"Invalid request field(s): 'From'.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 410 You may only send up to 500 messages in a single batched req",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":410,\"Message\":\"You may only send up to 500 messages in a single batched request.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 411 Attachment file type not allowed.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":411,\"Message\":\"Attachment file type not allowed.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 412 While your account is pending approval, all recipient addres",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":412,\"Message\":\"While your account is pending approval, all recipient addresses must share the same domain as the From address.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 413 This account is not approved to send email.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":413,\"Message\":\"This account is not approved to send email.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 1235 The stream provided does not exist on this server.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":1235,\"Message\":\"The stream provided does not exist on this server.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422 1236 Sending is not supported for this stream type.",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":1236,\"Message\":\"Sending is not supported for this stream type.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 413 Payload Too Large",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": "{\"Message\":\"Payload Too Large\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 415 Unsupported Media Type",
+    "provider": "postmark",
+    "source": "https://postmarkapp.com/developer/api/overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 415,
+    "headers": {},
+    "body": "{\"Message\":\"Unsupported Media Type\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success without its message ID",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":0,\"Message\":\"OK\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success that is not JSON",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success with an empty body",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success whose JSON is no object",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: another 2xx than the documented one",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"To\":\"b@example.net\",\"SubmittedAt\":\"2014-02-17T07:25:01.4178645-05:00\",\"MessageID\":\"0a129aee-e1cd-480d-b08d-4f48548ff48d\",\"ErrorCode\":0,\"Message\":\"OK\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 500 from a gateway in between",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 502 from a gateway in between",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 504 from a gateway in between",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 501",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 503 without a body",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 503 with Retry-After, which is read",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a redirect is not followed",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 408",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 401 without a body",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 403 without a body",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 429 without a body",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 429 with Retry-After",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a refusal that nobody documented",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a status alone, because the body broke off",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success whose body broke off",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 200, one of several is inactive and nobody got it",
+    "provider": "postmark",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":406,\"Message\":\"You tried to send to a recipient that has been marked as inactive. Found inactive addresses: aa@x.test. Inactive recipients are ones that have generated a hard bounce, a spam complaint, or a manual suppression. \"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 200, the only one is inactive",
+    "provider": "postmark",
+    "recipients": [
+      "aa@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":406,\"Message\":\"You tried to send to a recipient that has been marked as inactive. Found inactive addresses: aa@x.test. Inactive recipients are ones that have generated a hard bounce, a spam complaint, or a manual suppression. \"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422, one of several is inactive and nobody got it",
+    "provider": "postmark",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":406,\"Message\":\"You tried to send to a recipient that has been marked as inactive. Found inactive addresses: aa@x.test. Inactive recipients are ones that have generated a hard bounce, a spam complaint, or a manual suppression. \"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: 422, the only one is inactive",
+    "provider": "postmark",
+    "recipients": [
+      "aa@x.test"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":406,\"Message\":\"You tried to send to a recipient that has been marked as inactive. Found inactive addresses: aa@x.test. Inactive recipients are ones that have generated a hard bounce, a spam complaint, or a manual suppression. \"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success that leaves one out (1)",
+    "provider": "postmark",
+    "source": "https://github.com/ActiveCampaign/postmark-gem/issues/89",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":0,\"MessageID\":\"x\",\"Message\":\"Message OK, but will not deliver to these inactive addresses: b@x.test\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "x",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "postmark: a success that leaves one out (2)",
+    "provider": "postmark",
+    "source": "https://github.com/ActiveCampaign/postmark-gem/issues/89",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":0,\"MessageID\":\"x\",\"Message\":\"Message OK, but will not deliver to these inactive addresses: b@x.test.\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "x",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "postmark: a success that leaves one out (3)",
+    "provider": "postmark",
+    "source": "https://github.com/ActiveCampaign/postmark-gem/issues/89",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":0,\"MessageID\":\"x\",\"Message\":\"Message OK, but will not deliver to these inactive addresses: B@x.test. Inactive recipients are ones\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "x",
+      "retryAfter": null,
+      "rejected": [
+        "b@x.test"
+      ]
+    }
+  },
+  {
+    "name": "postmark: a success that leaves somebody out whom we do not know",
+    "provider": "postmark",
+    "recipients": [
+      "a@x.test",
+      "aa@x.test",
+      "b@x.test"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":0,\"MessageID\":\"x\",\"Message\":\"Message OK, but will not deliver to these inactive addresses: z@x.test\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success without an error code",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"MessageID\":\"x\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: a success with an unknown error code",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"ErrorCode\":99999,\"MessageID\":\"x\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: no answer is documented for a spent allowance; its former code",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":405,\"Message\":\"Not allowed to send.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "postmark: no answer is documented for an unknown sender; its former code",
+    "provider": "postmark",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 422,
+    "headers": {},
+    "body": "{\"ErrorCode\":400,\"Message\":\"The Sender Signature was not found.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: accepted",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\":\"<20260203192638.000be97f99f8cea1@sample.mailgun.com>\",\"message\":\"Queued. Thank you.\"}",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "20260203192638.000be97f99f8cea1@sample.mailgun.com",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 400 'to' parameter is not a valid address. please check document",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"'to' parameter is not a valid address. please check documentation.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 400 from parameter is missing.",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"from parameter is missing.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 400 Need at least one of 'text', 'html', 'amp-html' or 'template",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"Need at least one of 'text', 'html', 'amp-html' or 'template' parameters specified.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 400 Only one parameters 'html' or 'template' is allowed.",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"Only one parameters 'html' or 'template' is allowed.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 400 Send options (parameters starting with o:, h:, or v:) are li",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"Send options (parameters starting with o:, h:, or v:) are limited to 16KB total\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 401 Forbidden",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "Forbidden",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 403 Forbidden",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Forbidden\"}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 403 Sandbox subdomains are for test purposes only. Please add yo",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/domains-sandbox",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Sandbox subdomains are for test purposes only. Please add your own domain or add the address to authorized recipients in Account Settings.\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 404 Not Found",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 404,
+    "headers": {},
+    "body": "{\"message\":\"Not Found\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 429 Domain example.com is not allowed to send: account-requests-",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"message\":\"Domain example.com is not allowed to send: account-requests-per-sec limit exceeded, try again after 120 seconds\"}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 500 Internal Server Error",
+    "provider": "mailgun",
+    "source": "https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun.md",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"message\":\"Internal Server Error\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a success without its message ID",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "{\"message\":\"Queued. Thank you.\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a success that is not JSON",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "<html>OK</html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a success with an empty body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a success whose JSON is no object",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "\"ok\"",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: another 2xx than the documented one",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "{\"id\":\"<20260203192638.000be97f99f8cea1@sample.mailgun.com>\",\"message\":\"Queued. Thank you.\"}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 500 from a gateway in between",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 502 from a gateway in between",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 504 from a gateway in between",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 501",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 503 without a body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 503 with Retry-After, which is read",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a redirect is not followed",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 408",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 401 without a body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 403 without a body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 429 without a body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 429 with Retry-After",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a refusal that nobody documented",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a status alone, because the body broke off",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: a success whose body broke off",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: one address that is wrong",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"message\":\"'to' parameter is not a valid address. please check documentation.\"}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 420, the rate limit of recipients",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 420,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: no answer is documented for a spent allowance; a domain that may not send",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"message\":\"Domain mg.example.com is not allowed to send: x\"}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "mailgun: 413 without the usual body",
+    "provider": "mailgun",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: accepted",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "14c5d75ce93.dfd.64b469"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "accepted",
+      "messageId": "14c5d75ce93.dfd.64b469",
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 400 error message explained",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 400,
+    "headers": {},
+    "body": "{\"errors\":[{\"field\":\"identifier1\",\"message\":\"error message explained\"}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 The provided authorization grant is invalid, expired, or rev",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"The provided authorization grant is invalid, expired, or revoked\"}]}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 Maximum credits exceeded",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Maximum credits exceeded\"}]}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 Authenticated user is not authorized",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Authenticated user is not authorized\"}]}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 The requestor's IP address is not whitelisted",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"The requestor's IP address is not whitelisted\"}]}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 Account Disabled",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Account Disabled\"}]}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 403 The from address does not match a verified Sender Identity",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"The from address does not match a verified Sender Identity\"}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 403 Too many bad requests. Temporary block",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Too many bad requests. Temporary block\"}]}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 403 Access Forbidden",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Access Forbidden\"}]}",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 406 Missing Accept header",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 406,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Missing Accept header\"}]}",
+    "expect": {
+      "outcome": "rejected",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 413 Payload Too Large",
+    "provider": "sendgrid",
+    "source": "https://support.sendgrid.com/hc/en-us/articles/18322114821403",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Payload Too Large\"}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 429 too many requests",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"too many requests\"}]}",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 451 Unavailable due to data residency restrictions",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 451,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Unavailable due to data residency restrictions\"}]}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 500 Internal server error",
+    "provider": "sendgrid",
+    "source": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/errors",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"Internal server error\"}]}",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: a success without its message ID",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: another 2xx than the documented one",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 206,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 500 from a gateway in between",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 500,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 502 from a gateway in between",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 502,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 504 from a gateway in between",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 504,
+    "headers": {},
+    "body": "<html>",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 501",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 501,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 503 without a body",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 503 with Retry-After, which is read",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 503,
+    "headers": {
+      "retry-after": "7"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": 7,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: a redirect is not followed",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 302,
+    "headers": {
+      "location": "https://example.com/"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 408",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 408,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "transient",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 401 without a body",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 403 without a body",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 403,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "auth",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 429 without a body",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 429 with Retry-After",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 429,
+    "headers": {
+      "retry-after": "30"
+    },
+    "body": "",
+    "expect": {
+      "outcome": "throttled",
+      "messageId": null,
+      "retryAfter": 30,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: a refusal that nobody documented",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 418,
+    "headers": {},
+    "body": "{}",
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: a status alone, because the body broke off",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 413,
+    "headers": {},
+    "body": null,
+    "expect": {
+      "outcome": "unsuitable",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: a success whose body broke off",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 202,
+    "headers": {
+      "x-message-id": "14c5d75ce93.dfd.64b469"
+    },
+    "body": null,
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: 200 is a sandbox answer",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 200,
+    "headers": {},
+    "body": "",
+    "expect": {
+      "outcome": "unclear",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  },
+  {
+    "name": "sendgrid: several messages are read together",
+    "provider": "sendgrid",
+    "recipients": [
+      "b@example.net",
+      "c@example.net",
+      "hidden@example.net"
+    ],
+    "status": 401,
+    "headers": {},
+    "body": "{\"errors\":[{\"message\":\"x\"},{\"message\":\"Maximum credits exceeded\"}]}",
+    "expect": {
+      "outcome": "quota",
+      "messageId": null,
+      "retryAfter": null,
+      "rejected": []
+    }
+  }
+]

@@ -1,0 +1,1860 @@
+[
+  {
+    "name": "resend: only what is needed",
+    "account": {
+      "provider": "resend",
+      "apiKey": "re_key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.resend.com/emails",
+      "headers": {
+        "authorization": "Bearer re_key",
+        "idempotency-key": "3b241101-e2bb-4255-8caf-4136c566a962",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "subject": "s",
+        "text": "t"
+      }
+    }
+  },
+  {
+    "name": "resend: every kind of recipient",
+    "account": {
+      "provider": "resend",
+      "apiKey": "re_key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.resend.com/emails",
+      "headers": {
+        "authorization": "Bearer re_key",
+        "idempotency-key": "3b241101-e2bb-4255-8caf-4136c566a962",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "cc": [
+          "c@example.net"
+        ],
+        "bcc": [
+          "hidden@example.net"
+        ],
+        "subject": "canary-subject",
+        "text": "canary-body",
+        "html": "<p>canary-body</p>"
+      }
+    }
+  },
+  {
+    "name": "resend: everything",
+    "account": {
+      "provider": "resend",
+      "apiKey": "re_key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.resend.com/emails",
+      "headers": {
+        "authorization": "Bearer re_key",
+        "idempotency-key": "3b241101-e2bb-4255-8caf-4136c566a962",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net",
+          "\"Doe, \\\"Jo\\\"\" <d@example.net>"
+        ],
+        "cc": [
+          "\"Cees\" <c@example.net>"
+        ],
+        "bcc": [
+          "hidden@example.net"
+        ],
+        "reply_to": [
+          "\"Help\" <help@example.org>"
+        ],
+        "subject": "Gr\u00fc\u00dfe",
+        "text": "Hi\nthere",
+        "html": "<p>Hi <img src=\"cid:logo\"></p>",
+        "headers": {
+          "X-Order": "42",
+          "List-Id": "<news.example.com>"
+        },
+        "attachments": [
+          {
+            "filename": "report.pdf",
+            "content": "JVBERg==",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "logo.png",
+            "content": "iVBORw==",
+            "content_type": "image/png",
+            "content_id": "logo"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "resend: the from of the message, and a base URL",
+    "account": {
+      "provider": "resend",
+      "apiKey": "re_key",
+      "from": "Shop <shop@example.com>",
+      "senders": [
+        "@example.com"
+      ],
+      "baseUrl": "http://127.0.0.1:9999"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "from": "sales@example.com"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "http://127.0.0.1:9999/emails",
+      "headers": {
+        "authorization": "Bearer re_key",
+        "idempotency-key": "3b241101-e2bb-4255-8caf-4136c566a962",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": "sales@example.com",
+        "to": [
+          "b@example.net"
+        ],
+        "subject": "s",
+        "text": "t"
+      }
+    }
+  },
+  {
+    "name": "brevo: every kind of recipient",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.brevo.com/v3/smtp/email",
+      "headers": {
+        "api-key": "xkeysib-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net"
+          }
+        ],
+        "cc": [
+          {
+            "email": "c@example.net"
+          }
+        ],
+        "bcc": [
+          {
+            "email": "hidden@example.net"
+          }
+        ],
+        "subject": "canary-subject",
+        "textContent": "canary-body",
+        "htmlContent": "<p>canary-body</p>"
+      }
+    }
+  },
+  {
+    "name": "brevo: everything but an inline file",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.brevo.com/v3/smtp/email",
+      "headers": {
+        "api-key": "xkeysib-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net"
+          },
+          {
+            "email": "d@example.net",
+            "name": "Doe, \"Jo\""
+          }
+        ],
+        "cc": [
+          {
+            "email": "c@example.net",
+            "name": "Cees"
+          }
+        ],
+        "bcc": [
+          {
+            "email": "hidden@example.net"
+          }
+        ],
+        "replyTo": {
+          "email": "help@example.org",
+          "name": "Help"
+        },
+        "subject": "Gr\u00fc\u00dfe",
+        "textContent": "Hi\nthere",
+        "htmlContent": "<p>Hi <img src=\"cid:logo\"></p>",
+        "headers": {
+          "X-Order": "42",
+          "List-Id": "<news.example.com>"
+        },
+        "attachment": [
+          {
+            "name": "report.pdf",
+            "content": "JVBERg=="
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "brevo: an inline file",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "brevo: a file with an extension that it does not take",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "data.json",
+          "content": {
+            "text": "{}"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "brevo: the extension counts in any case",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "A.B.PDF",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.brevo.com/v3/smtp/email",
+      "headers": {
+        "api-key": "xkeysib-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net"
+          }
+        ],
+        "subject": "s",
+        "textContent": "t",
+        "attachment": [
+          {
+            "name": "A.B.PDF",
+            "content": "eA=="
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "brevo: a name of 71 characters",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        {
+          "name": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "brevo: a name of 70 characters",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        {
+          "name": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.brevo.com/v3/smtp/email",
+      "headers": {
+        "api-key": "xkeysib-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net",
+            "name": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+          }
+        ],
+        "subject": "s",
+        "textContent": "t"
+      }
+    }
+  },
+  {
+    "name": "brevo: a header that tells it how to send",
+    "account": {
+      "provider": "brevo",
+      "apiKey": "xkeysib-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "IdempotencyKey": "1"
+      }
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "mailjet: every kind of recipient",
+    "account": {
+      "provider": "mailjet",
+      "apiKey": "public",
+      "secretKey": "private",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.mailjet.com/v3.1/send",
+      "headers": {
+        "authorization": "Basic cHVibGljOnByaXZhdGU=",
+        "content-type": "application/json"
+      },
+      "json": {
+        "Messages": [
+          {
+            "From": {
+              "Email": "shop@example.com",
+              "Name": "Shop"
+            },
+            "To": [
+              {
+                "Email": "b@example.net"
+              }
+            ],
+            "Cc": [
+              {
+                "Email": "c@example.net"
+              }
+            ],
+            "Bcc": [
+              {
+                "Email": "hidden@example.net"
+              }
+            ],
+            "Subject": "canary-subject",
+            "TextPart": "canary-body",
+            "HTMLPart": "<p>canary-body</p>"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mailjet: everything",
+    "account": {
+      "provider": "mailjet",
+      "apiKey": "public",
+      "secretKey": "private",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.mailjet.com/v3.1/send",
+      "headers": {
+        "authorization": "Basic cHVibGljOnByaXZhdGU=",
+        "content-type": "application/json"
+      },
+      "json": {
+        "Messages": [
+          {
+            "From": {
+              "Email": "shop@example.com",
+              "Name": "Shop"
+            },
+            "To": [
+              {
+                "Email": "b@example.net"
+              },
+              {
+                "Email": "d@example.net",
+                "Name": "Doe, \"Jo\""
+              }
+            ],
+            "Cc": [
+              {
+                "Email": "c@example.net",
+                "Name": "Cees"
+              }
+            ],
+            "Bcc": [
+              {
+                "Email": "hidden@example.net"
+              }
+            ],
+            "ReplyTo": {
+              "Email": "help@example.org",
+              "Name": "Help"
+            },
+            "Subject": "Gr\u00fc\u00dfe",
+            "TextPart": "Hi\nthere",
+            "HTMLPart": "<p>Hi <img src=\"cid:logo\"></p>",
+            "Headers": {
+              "X-Order": "42",
+              "List-Id": "<news.example.com>"
+            },
+            "InlinedAttachments": [
+              {
+                "ContentType": "image/png",
+                "Filename": "logo.png",
+                "Base64Content": "iVBORw==",
+                "ContentID": "logo"
+              }
+            ],
+            "Attachments": [
+              {
+                "ContentType": "application/pdf",
+                "Filename": "report.pdf",
+                "Base64Content": "JVBERg=="
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "smtp2go: every kind of recipient",
+    "account": {
+      "provider": "smtp2go",
+      "apiKey": "api-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.smtp2go.com/v3/email/send",
+      "headers": {
+        "x-smtp2go-api-key": "api-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "cc": [
+          "c@example.net"
+        ],
+        "bcc": [
+          "hidden@example.net"
+        ],
+        "subject": "canary-subject",
+        "text_body": "canary-body",
+        "html_body": "<p>canary-body</p>",
+        "fastaccept": false
+      }
+    }
+  },
+  {
+    "name": "smtp2go: everything; the HTML finds an inline file by its name",
+    "account": {
+      "provider": "smtp2go",
+      "apiKey": "api-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.smtp2go.com/v3/email/send",
+      "headers": {
+        "x-smtp2go-api-key": "api-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net",
+          "\"Doe, \\\"Jo\\\"\" <d@example.net>"
+        ],
+        "cc": [
+          "\"Cees\" <c@example.net>"
+        ],
+        "bcc": [
+          "hidden@example.net"
+        ],
+        "subject": "Gr\u00fc\u00dfe",
+        "text_body": "Hi\nthere",
+        "html_body": "<p>Hi <img src=\"cid:logo\"></p>",
+        "custom_headers": [
+          {
+            "header": "Reply-To",
+            "value": "\"Help\" <help@example.org>"
+          },
+          {
+            "header": "X-Order",
+            "value": "42"
+          },
+          {
+            "header": "List-Id",
+            "value": "<news.example.com>"
+          }
+        ],
+        "attachments": [
+          {
+            "filename": "report.pdf",
+            "fileblob": "JVBERg==",
+            "mimetype": "application/pdf"
+          }
+        ],
+        "inlines": [
+          {
+            "filename": "logo",
+            "fileblob": "iVBORw==",
+            "mimetype": "image/png"
+          }
+        ],
+        "fastaccept": false
+      }
+    }
+  },
+  {
+    "name": "smtp2go: an encoded name in Reply-To is one line",
+    "account": {
+      "provider": "smtp2go",
+      "apiKey": "api-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "replyTo": {
+        "name": "J\u00fcrgen",
+        "address": "j@example.org"
+      },
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.smtp2go.com/v3/email/send",
+      "headers": {
+        "x-smtp2go-api-key": "api-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "subject": "s",
+        "text_body": "t",
+        "custom_headers": [
+          {
+            "header": "Reply-To",
+            "value": "=?UTF-8?B?SsO8cmdlbg==?= <j@example.org>"
+          }
+        ],
+        "fastaccept": false
+      }
+    }
+  },
+  {
+    "name": "smtp2go: a long name in Reply-To is one line",
+    "account": {
+      "provider": "smtp2go",
+      "apiKey": "api-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "replyTo": {
+        "name": "Customer Service of the Example Trading Company in Rotterdam (NL)",
+        "address": "j@example.org"
+      },
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.smtp2go.com/v3/email/send",
+      "headers": {
+        "x-smtp2go-api-key": "api-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "subject": "s",
+        "text_body": "t",
+        "custom_headers": [
+          {
+            "header": "Reply-To",
+            "value": "=?UTF-8?B?Q3VzdG9tZXIgU2VydmljZSBvZiB0aGUgRXhhbXBsZSBUcmFkaW5n?= =?UTF-8?B?IENvbXBhbnkgaW4gUm90dGVyZGFtIChOTCk=?= <j@example.org>"
+          }
+        ],
+        "fastaccept": false
+      }
+    }
+  },
+  {
+    "name": "smtp2go: a long encoded name in Reply-To is one line",
+    "account": {
+      "provider": "smtp2go",
+      "apiKey": "api-key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "replyTo": {
+        "name": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc",
+        "address": "j@example.org"
+      },
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.smtp2go.com/v3/email/send",
+      "headers": {
+        "x-smtp2go-api-key": "api-key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "sender": "\"Shop\" <shop@example.com>",
+        "to": [
+          "b@example.net"
+        ],
+        "subject": "s",
+        "text_body": "t",
+        "custom_headers": [
+          {
+            "header": "Reply-To",
+            "value": "=?UTF-8?B?w7zDvMO8w7zDvMO8w7zDvMO8w7zDvMO8w7zDvMO8w7zDvMO8w7w=?= =?UTF-8?B?w7w=?= <j@example.org>"
+          }
+        ],
+        "fastaccept": false
+      }
+    }
+  },
+  {
+    "name": "mailersend: every kind of recipient",
+    "account": {
+      "provider": "mailersend",
+      "apiKey": "mlsn.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.mailersend.com/v1/email",
+      "headers": {
+        "authorization": "Bearer mlsn.key",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net"
+          }
+        ],
+        "cc": [
+          {
+            "email": "c@example.net"
+          }
+        ],
+        "bcc": [
+          {
+            "email": "hidden@example.net"
+          }
+        ],
+        "subject": "canary-subject",
+        "text": "canary-body",
+        "html": "<p>canary-body</p>"
+      }
+    }
+  },
+  {
+    "name": "mailersend: everything",
+    "account": {
+      "provider": "mailersend",
+      "apiKey": "mlsn.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.mailersend.com/v1/email",
+      "headers": {
+        "authorization": "Bearer mlsn.key",
+        "content-type": "application/json"
+      },
+      "json": {
+        "from": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "to": [
+          {
+            "email": "b@example.net"
+          },
+          {
+            "email": "d@example.net",
+            "name": "Doe, \"Jo\""
+          }
+        ],
+        "cc": [
+          {
+            "email": "c@example.net",
+            "name": "Cees"
+          }
+        ],
+        "bcc": [
+          {
+            "email": "hidden@example.net"
+          }
+        ],
+        "reply_to": {
+          "email": "help@example.org",
+          "name": "Help"
+        },
+        "subject": "Gr\u00fc\u00dfe",
+        "text": "Hi\nthere",
+        "html": "<p>Hi <img src=\"cid:logo\"></p>",
+        "headers": [
+          {
+            "name": "X-Order",
+            "value": "42"
+          },
+          {
+            "name": "List-Id",
+            "value": "<news.example.com>"
+          }
+        ],
+        "attachments": [
+          {
+            "filename": "report.pdf",
+            "content": "JVBERg==",
+            "disposition": "attachment"
+          },
+          {
+            "filename": "logo.png",
+            "content": "iVBORw==",
+            "disposition": "inline",
+            "id": "logo"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "mailersend: no subject",
+    "account": {
+      "provider": "mailersend",
+      "apiKey": "mlsn.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "",
+      "text": "t"
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "postmark: every kind of recipient",
+    "account": {
+      "provider": "postmark",
+      "apiKey": "server-token",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.postmarkapp.com/email",
+      "headers": {
+        "x-postmark-server-token": "server-token",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "From": "\"Shop\" <shop@example.com>",
+        "To": "b@example.net",
+        "Cc": "c@example.net",
+        "Bcc": "hidden@example.net",
+        "Subject": "canary-subject",
+        "TextBody": "canary-body",
+        "HtmlBody": "<p>canary-body</p>",
+        "MessageStream": "outbound"
+      }
+    }
+  },
+  {
+    "name": "postmark: everything",
+    "account": {
+      "provider": "postmark",
+      "apiKey": "server-token",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.postmarkapp.com/email",
+      "headers": {
+        "x-postmark-server-token": "server-token",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "From": "\"Shop\" <shop@example.com>",
+        "To": "b@example.net, \"Doe, \\\"Jo\\\"\" <d@example.net>",
+        "Cc": "\"Cees\" <c@example.net>",
+        "Bcc": "hidden@example.net",
+        "ReplyTo": "\"Help\" <help@example.org>",
+        "Subject": "Gr\u00fc\u00dfe",
+        "TextBody": "Hi\nthere",
+        "HtmlBody": "<p>Hi <img src=\"cid:logo\"></p>",
+        "Headers": [
+          {
+            "Name": "X-Order",
+            "Value": "42"
+          },
+          {
+            "Name": "List-Id",
+            "Value": "<news.example.com>"
+          }
+        ],
+        "Attachments": [
+          {
+            "Name": "report.pdf",
+            "Content": "JVBERg==",
+            "ContentType": "application/pdf"
+          },
+          {
+            "Name": "logo.png",
+            "Content": "iVBORw==",
+            "ContentType": "image/png",
+            "ContentID": "cid:logo"
+          }
+        ],
+        "MessageStream": "outbound"
+      }
+    }
+  },
+  {
+    "name": "postmark: a subject of 2001 characters",
+    "account": {
+      "provider": "postmark",
+      "apiKey": "server-token",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+      "text": "t"
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "mailgun: every kind of recipient; the hidden one is not in the MIME",
+    "account": {
+      "provider": "mailgun",
+      "apiKey": "key-1",
+      "domain": "mg.example.com",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.mailgun.net/v3/mg.example.com/messages.mime",
+      "headers": {
+        "authorization": "Basic YXBpOmtleS0x"
+      },
+      "multipart": [
+        {
+          "name": "to",
+          "value": "b@example.net"
+        },
+        {
+          "name": "to",
+          "value": "c@example.net"
+        },
+        {
+          "name": "to",
+          "value": "hidden@example.net"
+        },
+        {
+          "name": "message",
+          "filename": "message.mime",
+          "contentType": "message/rfc822",
+          "value": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: \"Shop\" <shop@example.com>\r\nTo: b@example.net\r\nCc: c@example.net\r\nSubject: canary-subject\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n boundary=\"alternative-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nY2FuYXJ5LWJvZHk=\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPHA+Y2FuYXJ5LWJvZHk8L3A+\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "mailgun: in the EU",
+    "account": {
+      "provider": "mailgun",
+      "apiKey": "key-1",
+      "domain": "mg.example.com",
+      "from": "Shop <shop@example.com>",
+      "region": "eu"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.eu.mailgun.net/v3/mg.example.com/messages.mime",
+      "headers": {
+        "authorization": "Basic YXBpOmtleS0x"
+      },
+      "multipart": [
+        {
+          "name": "to",
+          "value": "b@example.net"
+        },
+        {
+          "name": "message",
+          "filename": "message.mime",
+          "contentType": "message/rfc822",
+          "value": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: \"Shop\" <shop@example.com>\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+        }
+      ]
+    }
+  },
+  {
+    "name": "sendgrid: every kind of recipient",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden Name <hidden@example.net>"
+      ],
+      "subject": "canary-subject",
+      "text": "canary-body",
+      "html": "<p>canary-body</p>"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.sendgrid.com/v3/mail/send",
+      "headers": {
+        "authorization": "Bearer SG.key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "b@example.net"
+              }
+            ],
+            "cc": [
+              {
+                "email": "c@example.net"
+              }
+            ],
+            "bcc": [
+              {
+                "email": "hidden@example.net"
+              }
+            ]
+          }
+        ],
+        "from": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "subject": "canary-subject",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "canary-body"
+          },
+          {
+            "type": "text/html",
+            "value": "<p>canary-body</p>"
+          }
+        ],
+        "headers": {
+          "Message-ID": "<3b241101-e2bb-4255-8caf-4136c566a962@example.com>"
+        }
+      }
+    }
+  },
+  {
+    "name": "sendgrid: everything, in the EU",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>",
+      "region": "eu"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net",
+        {
+          "name": "Doe, \"Jo\"",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "Cees <c@example.net>"
+      ],
+      "bcc": [
+        "hidden@example.net"
+      ],
+      "replyTo": "Help <help@example.org>",
+      "subject": "Gr\u00fc\u00dfe",
+      "text": "Hi\nthere",
+      "html": "<p>Hi <img src=\"cid:logo\"></p>",
+      "headers": {
+        "X-Order": "42",
+        "List-Id": "<news.example.com>"
+      },
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERg=="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.eu.sendgrid.com/v3/mail/send",
+      "headers": {
+        "authorization": "Bearer SG.key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "b@example.net"
+              },
+              {
+                "email": "d@example.net",
+                "name": "Doe, \"Jo\""
+              }
+            ],
+            "cc": [
+              {
+                "email": "c@example.net",
+                "name": "Cees"
+              }
+            ],
+            "bcc": [
+              {
+                "email": "hidden@example.net"
+              }
+            ]
+          }
+        ],
+        "from": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "reply_to": {
+          "email": "help@example.org",
+          "name": "Help"
+        },
+        "subject": "Gr\u00fc\u00dfe",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Hi\nthere"
+          },
+          {
+            "type": "text/html",
+            "value": "<p>Hi <img src=\"cid:logo\"></p>"
+          }
+        ],
+        "headers": {
+          "X-Order": "42",
+          "List-Id": "<news.example.com>",
+          "Message-ID": "<3b241101-e2bb-4255-8caf-4136c566a962@example.com>"
+        },
+        "attachments": [
+          {
+            "content": "JVBERg==",
+            "type": "application/pdf",
+            "filename": "report.pdf",
+            "disposition": "attachment"
+          },
+          {
+            "content": "iVBORw==",
+            "type": "image/png",
+            "filename": "logo.png",
+            "disposition": "inline",
+            "content_id": "logo"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "sendgrid: an empty text beside HTML is left out",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "",
+      "html": "h"
+    },
+    "expect": {
+      "method": "POST",
+      "url": "https://api.sendgrid.com/v3/mail/send",
+      "headers": {
+        "authorization": "Bearer SG.key",
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      "json": {
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "b@example.net"
+              }
+            ]
+          }
+        ],
+        "from": {
+          "email": "shop@example.com",
+          "name": "Shop"
+        },
+        "subject": "s",
+        "content": [
+          {
+            "type": "text/html",
+            "value": "h"
+          }
+        ],
+        "headers": {
+          "Message-ID": "<3b241101-e2bb-4255-8caf-4136c566a962@example.com>"
+        }
+      }
+    }
+  },
+  {
+    "name": "sendgrid: no subject",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "",
+      "text": "t"
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "sendgrid: nothing but an empty text",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": ""
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "sendgrid: an empty file",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a.txt",
+          "content": {
+            "text": ""
+          }
+        }
+      ]
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "sendgrid: a comma in the name of a file",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "a,b.txt",
+          "content": {
+            "text": "x"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  },
+  {
+    "name": "sendgrid: a header of its own",
+    "account": {
+      "provider": "sendgrid",
+      "apiKey": "SG.key",
+      "from": "Shop <shop@example.com>"
+    },
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-SG-ID": "1"
+      }
+    },
+    "expect": {
+      "unsuitable": true
+    }
+  }
+]

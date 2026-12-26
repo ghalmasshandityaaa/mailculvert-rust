@@ -1,0 +1,2381 @@
+{
+  "reserve": [
+    {
+      "name": "a first message without a document",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": null,
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "no limits still count",
+      "limits": [],
+      "state": null,
+      "now": 1798279620000,
+      "recipients": 3,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              3
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              3
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "the same slot and day add up",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            2,
+            5
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            3,
+            9
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 3,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              3,
+              8
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              4,
+              12
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "a new slot of the same day",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998087,
+            2,
+            5
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            3,
+            9
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998087,
+              2,
+              5
+            ],
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              4,
+              10
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "exactly the limit fits",
+      "limits": [
+        {
+          "max": 5,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998085,
+            2,
+            3
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            2,
+            3
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 2,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998085,
+              2,
+              3
+            ],
+            [
+              1998088,
+              1,
+              2
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              3,
+              5
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "one more than the limit does not; it is a whole slot after 24 hours that the oldest leaves",
+      "limits": [
+        {
+          "max": 5,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998045,
+            2,
+            3
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            2,
+            3
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 3,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798327800000
+      }
+    },
+    {
+      "name": "the oldest is not enough, so the second counts",
+      "limits": [
+        {
+          "max": 10,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998000,
+            1,
+            2
+          ],
+          [
+            1998035,
+            1,
+            4
+          ],
+          [
+            1998088,
+            1,
+            4
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            2,
+            6
+          ],
+          [
+            20813,
+            1,
+            4
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 5,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798318800000
+      }
+    },
+    {
+      "name": "24h: 97 slots count, the first of them until its slot after 24 hours is over",
+      "limits": [
+        {
+          "max": 1,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1997992,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798280100000
+      }
+    },
+    {
+      "name": "24h: the slot before them does not count and is pruned",
+      "limits": [
+        {
+          "max": 1,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1997991,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20812,
+              1,
+              1
+            ],
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "messages, not recipients",
+      "limits": [
+        {
+          "max": 2,
+          "per": "day",
+          "count": "messages"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            40
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            40
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 10,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              2,
+              50
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              50
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "day: until midnight UTC",
+      "limits": [
+        {
+          "max": 2,
+          "per": "day",
+          "count": "messages"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998048,
+            2,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            2,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798329600000
+      }
+    },
+    {
+      "name": "day: yesterday does not count",
+      "limits": [
+        {
+          "max": 1,
+          "per": "day",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998047,
+            9,
+            9
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            9,
+            9
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998047,
+              9,
+              9
+            ],
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20812,
+              9,
+              9
+            ],
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "hour: until the next full hour UTC",
+      "limits": [
+        {
+          "max": 1,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798282800000
+      }
+    },
+    {
+      "name": "hour: the hour before does not count",
+      "limits": [
+        {
+          "max": 1,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998087,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998087,
+              1,
+              1
+            ],
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              2
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "month: until the first of the next, over the end of the year",
+      "limits": [
+        {
+          "max": 100,
+          "per": "month",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20788,
+            60,
+            60
+          ],
+          [
+            20813,
+            40,
+            40
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798761600000
+      }
+    },
+    {
+      "name": "month: a leap day",
+      "limits": [
+        {
+          "max": 1,
+          "per": "month",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            21215,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1835438400000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1835481600000
+      }
+    },
+    {
+      "name": "month: the last day of the month before does not count",
+      "limits": [
+        {
+          "max": 1,
+          "per": "month",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20787,
+            5,
+            5
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20787,
+              5,
+              5
+            ],
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "31d: 32 days count",
+      "limits": [
+        {
+          "max": 100,
+          "per": "31d",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20782,
+            10,
+            10
+          ],
+          [
+            20783,
+            90,
+            90
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 5,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798329600000
+      }
+    },
+    {
+      "name": "31d: more than the oldest day is needed",
+      "limits": [
+        {
+          "max": 100,
+          "per": "31d",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20782,
+            10,
+            10
+          ],
+          [
+            20783,
+            90,
+            90
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 11,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798416000000
+      }
+    },
+    {
+      "name": "31d: the day before them does not count and is pruned",
+      "limits": [
+        {
+          "max": 100,
+          "per": "31d",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20781,
+            100,
+            100
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "all or nothing: one of two limits is reached",
+      "limits": [
+        {
+          "max": 3,
+          "per": "hour",
+          "count": "recipients"
+        },
+        {
+          "max": 5,
+          "per": "day",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998080,
+            5,
+            5
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            5,
+            5
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798329600000
+      }
+    },
+    {
+      "name": "both are reached: the later moment counts",
+      "limits": [
+        {
+          "max": 3,
+          "per": "hour",
+          "count": "recipients"
+        },
+        {
+          "max": 5,
+          "per": "day",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998080,
+            2,
+            2
+          ],
+          [
+            1998088,
+            3,
+            3
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            5,
+            5
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798329600000
+      }
+    },
+    {
+      "name": "the order of the limits does not matter",
+      "limits": [
+        {
+          "max": 5,
+          "per": "day",
+          "count": "recipients"
+        },
+        {
+          "max": 3,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998080,
+            2,
+            2
+          ],
+          [
+            1998088,
+            3,
+            3
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            5,
+            5
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798329600000
+      }
+    },
+    {
+      "name": "more than a limit can ever hold",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        },
+        {
+          "max": 2,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": null,
+      "now": 1798279620000,
+      "recipients": 3,
+      "expect": {
+        "result": "unsuitable"
+      }
+    },
+    {
+      "name": "that comes before a block",
+      "limits": [
+        {
+          "max": 2,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [],
+        "blockedUntil": 1798282800000,
+        "blockedReason": "auth",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 3,
+      "expect": {
+        "result": "unsuitable"
+      }
+    },
+    {
+      "name": "blocked",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [],
+        "blockedUntil": 1798279621000,
+        "blockedReason": "throttled: slow down",
+        "failures": 1
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "blocked",
+        "retryAt": 1798279621000
+      }
+    },
+    {
+      "name": "a block ends at its moment; it and the failures stay in the document",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [],
+        "blockedUntil": 1798279620000,
+        "blockedReason": "throttled",
+        "failures": 2
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 1798279620000,
+          "blockedReason": "throttled",
+          "failures": 2
+        }
+      }
+    },
+    {
+      "name": "the clock went back: an entry of the future counts and is kept",
+      "limits": [
+        {
+          "max": 2,
+          "per": "24h",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998096,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "reserved",
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ],
+            [
+              1998096,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              2
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "the clock went back: and it can fill the limit",
+      "limits": [
+        {
+          "max": 1,
+          "per": "hour",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998096,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798290000000
+      }
+    },
+    {
+      "name": "the clock went back over a day",
+      "limits": [
+        {
+          "max": 1,
+          "per": "day",
+          "count": "recipients"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998148,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20814,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "result": "limit",
+        "retryAt": 1798416000000
+      }
+    }
+  ],
+  "release": [
+    {
+      "name": "what is empty goes away",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "from the slot and the day of the reservation, not of now",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ],
+          [
+            1998089,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            2,
+            3
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798280160000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998089,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "over midnight",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998047,
+            2,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            2,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798243201000,
+      "reservedAt": 1798243199000,
+      "recipients": 1,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998047,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20812,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "never below zero",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 5,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "an entry that is gone is not made again",
+      "state": {
+        "v": 1,
+        "q": [],
+        "d": [
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 3
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 3
+        }
+      }
+    },
+    {
+      "name": "old entries are pruned",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1997991,
+            1,
+            1
+          ],
+          [
+            1998088,
+            2,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20781,
+            1,
+            1
+          ],
+          [
+            20813,
+            2,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 1,
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    }
+  ],
+  "usage": [
+    {
+      "name": "nothing is used",
+      "limits": [
+        {
+          "max": 500,
+          "per": "24h",
+          "count": "recipients"
+        },
+        {
+          "max": 3000,
+          "per": "month",
+          "count": "recipients"
+        }
+      ],
+      "state": null,
+      "now": 1798279620000,
+      "expect": [
+        {
+          "used": 0,
+          "remaining": 500,
+          "resetsAt": null
+        },
+        {
+          "used": 0,
+          "remaining": 3000,
+          "resetsAt": null
+        }
+      ]
+    },
+    {
+      "name": "every window at once",
+      "limits": [
+        {
+          "max": 10,
+          "per": "hour",
+          "count": "recipients"
+        },
+        {
+          "max": 10,
+          "per": "day",
+          "count": "recipients"
+        },
+        {
+          "max": 10,
+          "per": "24h",
+          "count": "recipients"
+        },
+        {
+          "max": 10,
+          "per": "month",
+          "count": "recipients"
+        },
+        {
+          "max": 10,
+          "per": "31d",
+          "count": "recipients"
+        },
+        {
+          "max": 10,
+          "per": "24h",
+          "count": "messages"
+        }
+      ],
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1997996,
+            1,
+            4
+          ],
+          [
+            1998087,
+            2,
+            3
+          ],
+          [
+            1998088,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20787,
+            7,
+            7
+          ],
+          [
+            20812,
+            1,
+            4
+          ],
+          [
+            20813,
+            3,
+            4
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "expect": [
+        {
+          "used": 1,
+          "remaining": 9,
+          "resetsAt": 1798282800000
+        },
+        {
+          "used": 4,
+          "remaining": 6,
+          "resetsAt": 1798329600000
+        },
+        {
+          "used": 8,
+          "remaining": 2,
+          "resetsAt": 1798283700000
+        },
+        {
+          "used": 8,
+          "remaining": 2,
+          "resetsAt": 1798761600000
+        },
+        {
+          "used": 15,
+          "remaining": 0,
+          "resetsAt": 1798761600000
+        },
+        {
+          "used": 4,
+          "remaining": 6,
+          "resetsAt": 1798283700000
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "outcome": "throttled",
+      "failures": 1,
+      "retryAfter": null,
+      "expect": 1000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 2,
+      "retryAfter": null,
+      "expect": 2000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 3,
+      "retryAfter": null,
+      "expect": 4000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 6,
+      "retryAfter": null,
+      "expect": 32000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 7,
+      "retryAfter": null,
+      "expect": 60000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 8,
+      "retryAfter": null,
+      "expect": 60000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 2000,
+      "retryAfter": null,
+      "expect": 60000
+    },
+    {
+      "outcome": "throttled",
+      "failures": 5,
+      "retryAfter": 3,
+      "expect": 3000
+    },
+    {
+      "outcome": "transient",
+      "failures": 1,
+      "retryAfter": null,
+      "expect": 5000
+    },
+    {
+      "outcome": "transient",
+      "failures": 2,
+      "retryAfter": null,
+      "expect": 10000
+    },
+    {
+      "outcome": "transient",
+      "failures": 3,
+      "retryAfter": null,
+      "expect": 20000
+    },
+    {
+      "outcome": "transient",
+      "failures": 6,
+      "retryAfter": null,
+      "expect": 160000
+    },
+    {
+      "outcome": "transient",
+      "failures": 7,
+      "retryAfter": null,
+      "expect": 300000
+    },
+    {
+      "outcome": "transient",
+      "failures": 2000,
+      "retryAfter": null,
+      "expect": 300000
+    },
+    {
+      "outcome": "transient",
+      "failures": 1,
+      "retryAfter": 99,
+      "expect": 5000
+    },
+    {
+      "outcome": "quota",
+      "failures": 1,
+      "retryAfter": null,
+      "expect": 3600000
+    },
+    {
+      "outcome": "quota",
+      "failures": 9,
+      "retryAfter": null,
+      "expect": 3600000
+    },
+    {
+      "outcome": "quota",
+      "failures": 1,
+      "retryAfter": 60,
+      "expect": 60000
+    },
+    {
+      "outcome": "quota",
+      "failures": 1,
+      "retryAfter": 86400,
+      "expect": 86400000
+    },
+    {
+      "outcome": "auth",
+      "failures": 1,
+      "retryAfter": null,
+      "expect": 600000
+    },
+    {
+      "outcome": "auth",
+      "failures": 9,
+      "retryAfter": 60,
+      "expect": 600000
+    }
+  ],
+  "failures": [
+    {
+      "name": "the first failure",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "451 4.3.0 later",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279625000,
+          "blockedReason": "transient: 451 4.3.0 later",
+          "failures": 1
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "each failure in a row makes it longer",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 2
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "throttled",
+      "retryAfter": null,
+      "reason": "HTTP 429",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279624000,
+          "blockedReason": "throttled: HTTP 429",
+          "failures": 3
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "the vendor says how long",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 2
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "throttled",
+      "retryAfter": 120,
+      "reason": "HTTP 429",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279740000,
+          "blockedReason": "throttled: HTTP 429",
+          "failures": 3
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "credentials count as a failure as well",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 4
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "auth",
+      "retryAfter": 60,
+      "reason": "HTTP 401",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798280220000,
+          "blockedReason": "auth: HTTP 401",
+          "failures": 5
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "an allowance counts as a failure as well",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 1
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "quota",
+      "retryAfter": null,
+      "reason": "HTTP 402",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798283220000,
+          "blockedReason": "quota: HTTP 402",
+          "failures": 2
+        },
+        "isQuota": true
+      }
+    },
+    {
+      "name": "without a reason there is no colon",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "quota",
+      "retryAfter": 60,
+      "reason": "",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279680000,
+          "blockedReason": "quota",
+          "failures": 1
+        },
+        "isQuota": true
+      }
+    },
+    {
+      "name": "only the begin of the reason makes it a quota block",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "auth",
+      "retryAfter": null,
+      "reason": "quota of sign-ins",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798280220000,
+          "blockedReason": "auth: quota of sign-ins",
+          "failures": 1
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "a longer block stays with its reason",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 1798283220000,
+        "blockedReason": "quota: HTTP 402",
+        "failures": 1
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "HTTP 503",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798283220000,
+          "blockedReason": "quota: HTTP 402",
+          "failures": 2
+        },
+        "isQuota": true
+      }
+    },
+    {
+      "name": "a shorter block gives way",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 1798283220000,
+        "blockedReason": "quota: HTTP 402",
+        "failures": 1
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "throttled",
+      "retryAfter": 7200,
+      "reason": "HTTP 429",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798286820000,
+          "blockedReason": "throttled: HTTP 429",
+          "failures": 2
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "a block that is over gives way",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998088,
+            1,
+            2
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            1,
+            2
+          ]
+        ],
+        "blockedUntil": 1798279619999,
+        "blockedReason": "quota",
+        "failures": 1
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "HTTP 503",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279630000,
+          "blockedReason": "transient: HTTP 503",
+          "failures": 2
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "other messages stay counted",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998087,
+            1,
+            1
+          ],
+          [
+            1998088,
+            2,
+            5
+          ]
+        ],
+        "d": [
+          [
+            20813,
+            3,
+            6
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "HTTP 503",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998087,
+              1,
+              1
+            ],
+            [
+              1998088,
+              1,
+              3
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              4
+            ]
+          ],
+          "blockedUntil": 1798279625000,
+          "blockedReason": "transient: HTTP 503",
+          "failures": 1
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "over midnight it is taken from the day before",
+      "state": {
+        "v": 1,
+        "q": [
+          [
+            1998047,
+            2,
+            3
+          ],
+          [
+            1998048,
+            1,
+            1
+          ]
+        ],
+        "d": [
+          [
+            20812,
+            2,
+            3
+          ],
+          [
+            20813,
+            1,
+            1
+          ]
+        ],
+        "blockedUntil": 0,
+        "blockedReason": "",
+        "failures": 0
+      },
+      "now": 1798243201000,
+      "reservedAt": 1798243199000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "HTTP 503",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998047,
+              1,
+              1
+            ],
+            [
+              1998048,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20812,
+              1,
+              1
+            ],
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 1798243206000,
+          "blockedReason": "transient: HTTP 503",
+          "failures": 1
+        },
+        "isQuota": false
+      }
+    },
+    {
+      "name": "without a document",
+      "state": null,
+      "now": 1798279620000,
+      "reservedAt": 1798279620000,
+      "recipients": 2,
+      "outcome": "transient",
+      "retryAfter": null,
+      "reason": "HTTP 503",
+      "expect": {
+        "state": {
+          "v": 1,
+          "q": [],
+          "d": [],
+          "blockedUntil": 1798279625000,
+          "blockedReason": "transient: HTTP 503",
+          "failures": 1
+        },
+        "isQuota": false
+      }
+    }
+  ]
+}

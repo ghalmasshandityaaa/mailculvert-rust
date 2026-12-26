@@ -1,0 +1,507 @@
+{
+  "requests": [
+    {
+      "name": "resend",
+      "account": {
+        "provider": "resend",
+        "apiKey": "re_key",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.resend.com/domains?limit=1",
+        "headers": {
+          "authorization": "Bearer re_key",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "brevo",
+      "account": {
+        "provider": "brevo",
+        "apiKey": "xkeysib-key",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.brevo.com/v3/account",
+        "headers": {
+          "api-key": "xkeysib-key",
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "mailjet",
+      "account": {
+        "provider": "mailjet",
+        "apiKey": "public",
+        "secretKey": "private",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.mailjet.com/v3/REST/sender",
+        "headers": {
+          "authorization": "Basic cHVibGljOnByaXZhdGU=",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "smtp2go",
+      "account": {
+        "provider": "smtp2go",
+        "apiKey": "api-key",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "POST",
+        "url": "https://api.smtp2go.com/v3/api_keys/permissions",
+        "headers": {
+          "x-smtp2go-api-key": "api-key",
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "json": {}
+      }
+    },
+    {
+      "name": "mailersend",
+      "account": {
+        "provider": "mailersend",
+        "apiKey": "mlsn.key",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.mailersend.com/v1/api-quota",
+        "headers": {
+          "authorization": "Bearer mlsn.key",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "postmark",
+      "account": {
+        "provider": "postmark",
+        "apiKey": "server-token",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.postmarkapp.com/server",
+        "headers": {
+          "x-postmark-server-token": "server-token",
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "mailgun",
+      "account": {
+        "provider": "mailgun",
+        "apiKey": "key-1",
+        "domain": "mg.example.com",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.mailgun.net/v4/domains/mg.example.com",
+        "headers": {
+          "authorization": "Basic YXBpOmtleS0x"
+        }
+      }
+    },
+    {
+      "name": "sendgrid",
+      "account": {
+        "provider": "sendgrid",
+        "apiKey": "SG.key",
+        "from": "Shop <shop@example.com>"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.sendgrid.com/v3/scopes",
+        "headers": {
+          "authorization": "Bearer SG.key",
+          "accept": "application/json",
+          "content-type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "mailgun in the EU",
+      "account": {
+        "provider": "mailgun",
+        "apiKey": "key-1",
+        "domain": "mg.example.com",
+        "from": "Shop <shop@example.com>",
+        "region": "eu"
+      },
+      "expect": {
+        "method": "GET",
+        "url": "https://api.eu.mailgun.net/v4/domains/mg.example.com",
+        "headers": {
+          "authorization": "Basic YXBpOmtleS0x"
+        }
+      }
+    }
+  ],
+  "answers": [
+    {
+      "name": "resend: 200 passes (1)",
+      "provider": "resend",
+      "status": 200,
+      "headers": {},
+      "body": "{\"object\":\"list\",\"has_more\":false,\"data\":[]}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "resend: 401 passes (2)",
+      "provider": "resend",
+      "status": 401,
+      "headers": {},
+      "body": "{\"statusCode\":401,\"name\":\"restricted_api_key\",\"message\":\"This API key is restricted to only send emails.\"}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "resend: 400 fails (3)",
+      "provider": "resend",
+      "status": 400,
+      "headers": {},
+      "body": "{\"statusCode\":400,\"name\":\"validation_error\",\"message\":\"API key is invalid\"}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "resend: 500 fails (4)",
+      "provider": "resend",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "brevo: 200 passes (1)",
+      "provider": "brevo",
+      "status": 200,
+      "headers": {},
+      "body": "{\"plan\":[{\"credits\":250,\"creditsType\":\"sendLimit\",\"type\":\"free\"}],\"relay\":{\"data\":{\"userName\":\"b@example.net\"}}}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "brevo: 401 fails (2)",
+      "provider": "brevo",
+      "status": 401,
+      "headers": {},
+      "body": "{\"code\":\"unauthorized\"}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "brevo: 200 fails (3)",
+      "provider": "brevo",
+      "status": 200,
+      "headers": {},
+      "body": "{}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "brevo: 500 fails (4)",
+      "provider": "brevo",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailjet: 200 passes (1)",
+      "provider": "mailjet",
+      "status": 200,
+      "headers": {},
+      "body": "{\"Count\":1,\"Data\":[{\"Email\":\"pilot@mailjet.com\",\"ID\":1234,\"Status\":\"Inactive\"}],\"Total\":1}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailjet: 401 fails (2)",
+      "provider": "mailjet",
+      "status": 401,
+      "headers": {},
+      "body": "",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailjet: 200 fails (3)",
+      "provider": "mailjet",
+      "status": 200,
+      "headers": {},
+      "body": "{}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailjet: 500 fails (4)",
+      "provider": "mailjet",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "smtp2go: 200 passes (1)",
+      "provider": "smtp2go",
+      "status": 200,
+      "headers": {},
+      "body": "{\"request_id\":\"f3e50113-deb2-4e54-9675-2ea497c3732e\",\"data\":[\"/email/send\",\"/api_keys/view\"]}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "smtp2go: 200 fails (2)",
+      "provider": "smtp2go",
+      "status": 200,
+      "headers": {},
+      "body": "{\"data\":[\"/api_keys/view\"]}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "smtp2go: 400 fails (3)",
+      "provider": "smtp2go",
+      "status": 400,
+      "headers": {},
+      "body": "{\"data\":{\"error\":\"You do not have permission to access this API endpoint\",\"error_code\":\"E_ApiResponseCodes.ENDPOINT_PERMISSION_DENIED\"}}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "smtp2go: 500 fails (4)",
+      "provider": "smtp2go",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailersend: 200 passes (1)",
+      "provider": "mailersend",
+      "status": 200,
+      "headers": {},
+      "body": "{\"quota\":1000,\"remaining\":752,\"reset\":\"2023-04-15T00:00:00Z\"}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailersend: 403 passes (2)",
+      "provider": "mailersend",
+      "status": 403,
+      "headers": {},
+      "body": "{\"message\":\"The custom API token you're using doesn't have the required permissions. #MS40301\"}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailersend: 401 fails (3)",
+      "provider": "mailersend",
+      "status": 401,
+      "headers": {},
+      "body": "",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailersend: 200 fails (4)",
+      "provider": "mailersend",
+      "status": 200,
+      "headers": {},
+      "body": "{}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "postmark: 200 passes (1)",
+      "provider": "postmark",
+      "status": 200,
+      "headers": {},
+      "body": "{\"ID\":1,\"Name\":\"Staging Testing\",\"ApiTokens\":[\"Canary-server-token\"],\"SmtpApiActivated\":true,\"DeliveryType\":\"Live\"}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "postmark: 401 fails (2)",
+      "provider": "postmark",
+      "status": 401,
+      "headers": {},
+      "body": "{\"ErrorCode\":10,\"Message\":\"Request does not contain a valid Server or Account token.\"}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "postmark: 200 fails (3)",
+      "provider": "postmark",
+      "status": 200,
+      "headers": {},
+      "body": "{}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "postmark: 500 fails (4)",
+      "provider": "postmark",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailgun: 200 passes (1)",
+      "provider": "mailgun",
+      "status": 200,
+      "headers": {},
+      "body": "{\"domain\":{\"name\":\"mg.example.com\",\"state\":\"active\"}}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailgun: 200 passes (2)",
+      "provider": "mailgun",
+      "status": 200,
+      "headers": {},
+      "body": "{\"domain\":{\"name\":\"mg.example.com\",\"state\":\"unverified\"}}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailgun: 200 fails (3)",
+      "provider": "mailgun",
+      "status": 200,
+      "headers": {},
+      "body": "{\"domain\":{\"name\":\"mg.example.com\",\"state\":\"disabled\"}}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailgun: 403 passes (4)",
+      "provider": "mailgun",
+      "status": 403,
+      "headers": {},
+      "body": "{\"message\":\"Forbidden\"}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "mailgun: 401 fails (5)",
+      "provider": "mailgun",
+      "status": 401,
+      "headers": {},
+      "body": "Forbidden",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailgun: 404 fails (6)",
+      "provider": "mailgun",
+      "status": 404,
+      "headers": {},
+      "body": "{\"message\":\"Domain not found\"}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "mailgun: 500 fails (7)",
+      "provider": "mailgun",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "sendgrid: 200 passes (1)",
+      "provider": "sendgrid",
+      "status": 200,
+      "headers": {},
+      "body": "{\"scopes\":[\"mail.send\",\"alerts.create\"]}",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "sendgrid: 200 fails (2)",
+      "provider": "sendgrid",
+      "status": 200,
+      "headers": {},
+      "body": "{\"scopes\":[\"alerts.read\"]}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "sendgrid: 401 fails (3)",
+      "provider": "sendgrid",
+      "status": 401,
+      "headers": {},
+      "body": "{\"errors\":[{\"message\":\"The provided authorization grant is invalid, expired, or revoked\"}]}",
+      "expect": {
+        "ok": false
+      }
+    },
+    {
+      "name": "sendgrid: 500 fails (4)",
+      "provider": "sendgrid",
+      "status": 500,
+      "headers": {},
+      "body": "<html>",
+      "expect": {
+        "ok": false
+      }
+    }
+  ]
+}

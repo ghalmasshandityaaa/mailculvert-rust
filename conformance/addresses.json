@@ -1,0 +1,516 @@
+[
+  {
+    "input": "a@example.com",
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "John.Doe+Tag@EXAMPLE.Com",
+    "expect": {
+      "name": "",
+      "address": "John.Doe+Tag@EXAMPLE.Com"
+    }
+  },
+  {
+    "input": "a@XN--Bcher-Kva.example",
+    "expect": {
+      "name": "",
+      "address": "a@XN--Bcher-Kva.example"
+    }
+  },
+  {
+    "input": "a@mail.example.co.uk",
+    "expect": {
+      "name": "",
+      "address": "a@mail.example.co.uk"
+    }
+  },
+  {
+    "input": "o'neil!#$%&*+-/=?^_`{|}~@example.com",
+    "expect": {
+      "name": "",
+      "address": "o'neil!#$%&*+-/=?^_`{|}~@example.com"
+    }
+  },
+  {
+    "input": "a@1and1.com",
+    "expect": {
+      "name": "",
+      "address": "a@1and1.com"
+    }
+  },
+  {
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+    "expect": {
+      "name": "",
+      "address": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+    }
+  },
+  {
+    "input": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com",
+    "expect": {
+      "name": "",
+      "address": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com"
+    }
+  },
+  {
+    "input": "a..b@example.com",
+    "expect": {
+      "name": "",
+      "address": "a..b@example.com"
+    }
+  },
+  {
+    "input": ".a@example.com",
+    "expect": {
+      "name": "",
+      "address": ".a@example.com"
+    }
+  },
+  {
+    "input": "a@x--y.com",
+    "expect": {
+      "name": "",
+      "address": "a@x--y.com"
+    }
+  },
+  {
+    "input": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.de",
+    "expect": {
+      "name": "",
+      "address": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.de"
+    }
+  },
+  {
+    "input": "Ann <a@example.com>",
+    "expect": {
+      "name": "Ann",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "Ann Lee  <a@example.com>",
+    "expect": {
+      "name": "Ann Lee",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "Ann Lee<a@example.com>",
+    "expect": {
+      "name": "Ann Lee",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "<a@example.com>",
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": " <a@example.com>",
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\"Doe, Jo\" <a@example.com>",
+    "expect": {
+      "name": "Doe, Jo",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\"a \\\"b\\\" \\\\c\" <a@example.com>",
+    "expect": {
+      "name": "a \"b\" \\c",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\"\" <a@example.com>",
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "M\u00fcller \ud83c\udf89 <a@example.com>",
+    "expect": {
+      "name": "M\u00fcller \ud83c\udf89",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "My App: News (beta) <a@example.com>",
+    "expect": {
+      "name": "My App: News (beta)",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "O'Neil <a@example.com>",
+    "expect": {
+      "name": "O'Neil",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "a@example.com <a@example.com>",
+    "expect": {
+      "name": "a@example.com",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": {
+      "address": "a@example.com"
+    },
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": {
+      "name": "",
+      "address": "a@example.com"
+    },
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": {
+      "name": "Doe, \"Jo\" <x>",
+      "address": "a@example.com"
+    },
+    "expect": {
+      "name": "Doe, \"Jo\" <x>",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": {
+      "name": " Ann ",
+      "address": "a@example.com"
+    },
+    "expect": {
+      "name": " Ann ",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\tAnn \t<a@example.com>",
+    "expect": {
+      "name": "Ann",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": " \t<a@example.com>",
+    "expect": {
+      "name": "",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\u00a0Ann\u00a0 <a@example.com>",
+    "expect": {
+      "name": "\u00a0Ann\u00a0",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "\ufeffAnn <a@example.com>",
+    "expect": {
+      "name": "\ufeffAnn",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": " \u2003Ann\u3000<a@example.com>",
+    "expect": {
+      "name": "\u2003Ann\u3000",
+      "address": "a@example.com"
+    }
+  },
+  {
+    "input": "",
+    "expect": null
+  },
+  {
+    "input": "nobody",
+    "expect": null
+  },
+  {
+    "input": "@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@",
+    "expect": null
+  },
+  {
+    "input": "a@@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a b@example.com",
+    "expect": null
+  },
+  {
+    "input": " a@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example.com ",
+    "expect": null
+  },
+  {
+    "input": "a@example .com",
+    "expect": null
+  },
+  {
+    "input": "\"ann\"@example.com",
+    "expect": null
+  },
+  {
+    "input": "a(b)@example.com",
+    "expect": null
+  },
+  {
+    "input": "a,b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a;b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a:b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a\\b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a[b]@example.com",
+    "expect": null
+  },
+  {
+    "input": "a<b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@localhost",
+    "expect": null
+  },
+  {
+    "input": "a@example.com.",
+    "expect": null
+  },
+  {
+    "input": "a@.example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example..com",
+    "expect": null
+  },
+  {
+    "input": "a@-example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example-.com",
+    "expect": null
+  },
+  {
+    "input": "a@exa_mple.com",
+    "expect": null
+  },
+  {
+    "input": "a@192.0.2.1",
+    "expect": null
+  },
+  {
+    "input": "a@[192.0.2.1]",
+    "expect": null
+  },
+  {
+    "input": "a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "\u00fc@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example.com, b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example.com\r\nRCPT TO:<b@example.com>",
+    "expect": null
+  },
+  {
+    "input": "a\u0000@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@example.com\n",
+    "expect": null
+  },
+  {
+    "input": "a\t@example.com",
+    "expect": null
+  },
+  {
+    "input": "a\u00a0b@example.com",
+    "expect": null
+  },
+  {
+    "input": "a\u0085@example.com",
+    "expect": null
+  },
+  {
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+    "expect": null
+  },
+  {
+    "input": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com",
+    "expect": null
+  },
+  {
+    "input": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.de",
+    "expect": null
+  },
+  {
+    "input": "Ann <a@example.com",
+    "expect": null
+  },
+  {
+    "input": "Ann a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann <>",
+    "expect": null
+  },
+  {
+    "input": "Ann <nobody>",
+    "expect": null
+  },
+  {
+    "input": "Ann <a@example.com> x",
+    "expect": null
+  },
+  {
+    "input": "\"Ann <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "\"Ann\" Lee <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Doe, Jo <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "a@example.com, Bob <b@example.com>",
+    "expect": null
+  },
+  {
+    "input": "a@example.com; Bob <b@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann <x> <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann\r\nBcc: x <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "\"Ann\n\" <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann\u0000 <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann\u007f <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann < a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "a@b\u00fccher.example",
+    "expect": null,
+    "errorMentions": "punycode"
+  },
+  {
+    "input": "Ann <a@b\u00fccher.example>",
+    "expect": null,
+    "errorMentions": "punycode"
+  },
+  {
+    "input": {
+      "name": "Ann"
+    },
+    "expect": null
+  },
+  {
+    "input": {
+      "name": "Ann\r\nBcc: x@example.com",
+      "address": "a@example.com"
+    },
+    "expect": null
+  },
+  {
+    "input": {
+      "name": "Ann",
+      "address": "Ann <a@example.com>"
+    },
+    "expect": null
+  },
+  {
+    "input": {
+      "address": ""
+    },
+    "expect": null
+  },
+  {
+    "input": "A\tnn <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "Ann\n <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "\u0085Ann <a@example.com>",
+    "expect": null
+  },
+  {
+    "input": "\u00a0\"Ann\" <a@example.com>",
+    "expect": null
+  }
+]

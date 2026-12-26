@@ -1,0 +1,374 @@
+[
+  {
+    "name": "text only",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "Hello",
+      "text": "Hello"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: Hello\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nSGVsbG8=\r\n"
+  },
+  {
+    "name": "html only, one digit of the day, midnight",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798761600000,
+    "message": {
+      "from": "Shop <shop@example.com>",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "Hello",
+      "html": "<p>Hello</p>"
+    },
+    "expect": "Date: Fri, 01 Jan 2027 00:00:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: \"Shop\" <shop@example.com>\r\nTo: b@example.net\r\nSubject: Hello\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPHA+SGVsbG88L3A+\r\n"
+  },
+  {
+    "name": "an empty subject and an empty text",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "",
+      "text": ""
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: \r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+  },
+  {
+    "name": "text and html; Bcc is nowhere",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "cc": [
+        "c@example.net"
+      ],
+      "bcc": [
+        "Hidden <hidden@example.net>"
+      ],
+      "subject": "s",
+      "text": "Hi",
+      "html": "<p>Hi</p>"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nCc: c@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative;\r\n boundary=\"alternative-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nSGk=\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPHA+SGk8L3A+\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+  },
+  {
+    "name": "line ends of a text become CRLF",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "a\nb\r\nc\rd\n\n"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nYQ0KYg0KYw0KZA0KDQo=\r\n"
+  },
+  {
+    "name": "base64 in lines of 76",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. Gr\u00fc\u00dfe aus K\u00f6ln. "
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nR3LDvMOfZSBhdXMgS8O2bG4uIEdyw7zDn2UgYXVzIEvDtmxuLiBHcsO8w59lIGF1cyBLw7Zsbi4g\r\nR3LDvMOfZSBhdXMgS8O2bG4uIEdyw7zDn2UgYXVzIEvDtmxuLiBHcsO8w59lIGF1cyBLw7Zsbi4g\r\nR3LDvMOfZSBhdXMgS8O2bG4uIEdyw7zDn2UgYXVzIEvDtmxuLiBHcsO8w59lIGF1cyBLw7Zsbi4g\r\nR3LDvMOfZSBhdXMgS8O2bG4uIEdyw7zDn2UgYXVzIEvDtmxuLiBHcsO8w59lIGF1cyBLw7Zsbi4g\r\n"
+  },
+  {
+    "name": "names in quotes, one mailbox per line, reply to, own headers",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": {
+        "name": "Doe, \"Jo\" \\ Co",
+        "address": "shop@example.com"
+      },
+      "to": [
+        "Ann Lee <a@example.net>",
+        "b@example.net",
+        {
+          "name": "",
+          "address": "d@example.net"
+        }
+      ],
+      "cc": [
+        "\"C, D\" <c@example.net>",
+        "e@example.net"
+      ],
+      "replyTo": "Help Desk <help@example.org>",
+      "subject": "s",
+      "text": "t",
+      "headers": {
+        "X-Order": "42",
+        "List-Unsubscribe": "<https://example.com/u>"
+      }
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: \"Doe, \\\"Jo\\\" \\\\ Co\" <shop@example.com>\r\nReply-To: \"Help Desk\" <help@example.org>\r\nTo: \"Ann Lee\" <a@example.net>,\r\n b@example.net,\r\n d@example.net\r\nCc: \"C, D\" <c@example.net>,\r\n e@example.net\r\nSubject: s\r\nX-Order: 42\r\nList-Unsubscribe: <https://example.com/u>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "text that is not ASCII in names and subject",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "M\u00fcller <shop@example.com>",
+      "to": [
+        "\u5c71\u7530\u592a\u90ce <a@example.net>",
+        "b@example.net"
+      ],
+      "subject": "Gr\u00fc\u00dfe: gr\u00f6\u00dfte \u00dcberraschung f\u00fcr J\u00f6rg und \u00dcmit \ud83c\udf89\ud83c\udf89\ud83c\udf89",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: =?UTF-8?B?TcO8bGxlcg==?=\r\n <shop@example.com>\r\nTo: =?UTF-8?B?5bGx55Sw5aSq6YOO?=\r\n <a@example.net>,\r\n b@example.net\r\nSubject: =?UTF-8?B?R3LDvMOfZTogZ3LDtsOfdGUgw5xiZXJyYXNjaHVuZyBmw7xyIEo=?=\r\n =?UTF-8?B?w7ZyZyB1bmQgw5xtaXQg8J+OifCfjonwn46J?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "an encoded word holds whole characters only",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89\ud83c\udf89",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: =?UTF-8?B?8J+OifCfjonwn46J8J+OifCfjonwn46J8J+OifCfjonwn46J?=\r\n =?UTF-8?B?8J+OifCfjonwn46J8J+OifCfjonwn46J8J+OifCfjonwn46J?=\r\n =?UTF-8?B?8J+OifCfjok=?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "a subject that looks like an encoded word is encoded",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "=?UTF-8?B?SGk=?=",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: =?UTF-8?B?PT9VVEYtOD9CP1NHaz0/PQ==?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "a subject that begins with a space is encoded",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": " Hello",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: =?UTF-8?B?IEhlbGxv?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "a subject that ends with a space is encoded",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "Hello ",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: =?UTF-8?B?SGVsbG8g?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "a name of more than 60 characters is encoded, one of 60 is not",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "address": "shop@example.com"
+      },
+      "to": [
+        {
+          "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "address": "b@example.net"
+        }
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: \"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\" <shop@example.com>\r\nTo: =?UTF-8?B?Tk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5O?=\r\n =?UTF-8?B?Tk5OTk5OTk5OTk5OTk5OTk5OTk5OTg==?=\r\n <b@example.net>\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "a long subject is folded in front of a space",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "aaaaaaaaaa bbbbbbbbbb cccccccccc dddddddddd eeeeeeeeee ffffffffff gggggggggg hhhhhhhhhh",
+      "text": "t",
+      "headers": {
+        "X-Long": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+        "X-Spaces": "a  b   cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: aaaaaaaaaa bbbbbbbbbb cccccccccc dddddddddd eeeeeeeeee ffffffffff\r\n gggggggggg hhhhhhhhhh\r\nX-Long: uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\r\nX-Spaces: a  b  \r\n cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  },
+  {
+    "name": "text and a file",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "Hi",
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERi0xLjcKAP8="
+          }
+        }
+      ]
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed;\r\n boundary=\"mixed-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nSGk=\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment;\r\n filename=\"report.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjcKAP8=\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+  },
+  {
+    "name": "html and an inline file",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "html": "<p>Hi</p>",
+      "attachments": [
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo@shop",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related;\r\n type=\"text/html\";\r\n boundary=\"related-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPHA+SGk8L3A+\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: image/png\r\nContent-Disposition: inline;\r\n filename=\"logo.png\"\r\nContent-ID: <logo@shop>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw==\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+  },
+  {
+    "name": "everything: mixed > related > alternative",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "Hi",
+      "html": "<p>Hi</p>",
+      "attachments": [
+        {
+          "filename": "report.pdf",
+          "contentType": "application/pdf",
+          "content": {
+            "base64": "JVBERi0xLjcKAP8="
+          }
+        },
+        {
+          "filename": "logo.png",
+          "contentType": "image/png",
+          "contentId": "logo@shop",
+          "content": {
+            "base64": "iVBORw=="
+          }
+        }
+      ]
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed;\r\n boundary=\"mixed-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: multipart/related;\r\n type=\"multipart/alternative\";\r\n boundary=\"related-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: multipart/alternative;\r\n boundary=\"alternative-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nSGk=\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\nPHA+SGk8L3A+\r\n--alternative-3b241101-e2bb-4255-8caf-4136c566a962--\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: image/png\r\nContent-Disposition: inline;\r\n filename=\"logo.png\"\r\nContent-ID: <logo@shop>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw==\r\n--related-3b241101-e2bb-4255-8caf-4136c566a962--\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment;\r\n filename=\"report.pdf\"\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0xLjcKAP8=\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+  },
+  {
+    "name": "names of files, types with parameters, text as content, an empty file",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "shop@example.com",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t",
+      "attachments": [
+        {
+          "filename": "Rechnung M\u00e4rz 2026.pdf",
+          "content": {
+            "text": "x"
+          }
+        },
+        {
+          "filename": "\u00e9!'()*~-._%.txt",
+          "content": {
+            "text": "x"
+          }
+        },
+        {
+          "filename": "a \"b\" \\c.txt",
+          "content": {
+            "text": "x"
+          },
+          "contentType": "text/plain; charset=utf-8"
+        },
+        {
+          "filename": "invite.ics",
+          "content": {
+            "text": "BEGIN\nEND \u00e9"
+          },
+          "contentType": "text/calendar; method=REQUEST"
+        },
+        {
+          "filename": "empty.bin",
+          "content": {
+            "base64": ""
+          }
+        }
+      ]
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@example.com>\r\nFrom: shop@example.com\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed;\r\n boundary=\"mixed-3b241101-e2bb-4255-8caf-4136c566a962\"\r\n\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment;\r\n filename*=UTF-8''Rechnung%20M%C3%A4rz%202026.pdf\r\nContent-Transfer-Encoding: base64\r\n\r\neA==\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment;\r\n filename*=UTF-8''%C3%A9%21%27%28%29%2A%7E-._%25.txt\r\nContent-Transfer-Encoding: base64\r\n\r\neA==\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Disposition: attachment;\r\n filename=\"a \\\"b\\\" \\\\c.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\neA==\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: text/calendar; method=REQUEST\r\nContent-Disposition: attachment;\r\n filename=\"invite.ics\"\r\nContent-Transfer-Encoding: base64\r\n\r\nQkVHSU4KRU5EIMOp\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment;\r\n filename=\"empty.bin\"\r\nContent-Transfer-Encoding: base64\r\n\r\n--mixed-3b241101-e2bb-4255-8caf-4136c566a962--\r\n"
+  },
+  {
+    "name": "the ID has the domain of the from address as it was given",
+    "id": "3b241101-e2bb-4255-8caf-4136c566a962",
+    "now": 1798279620000,
+    "message": {
+      "from": "me@Mail.Example.org",
+      "to": [
+        "b@example.net"
+      ],
+      "subject": "s",
+      "text": "t"
+    },
+    "expect": "Date: Sat, 26 Dec 2026 10:07:00 +0000\r\nMessage-ID: <3b241101-e2bb-4255-8caf-4136c566a962@Mail.Example.org>\r\nFrom: me@Mail.Example.org\r\nTo: b@example.net\r\nSubject: s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\ndA==\r\n"
+  }
+]

@@ -1,0 +1,579 @@
+[
+  {
+    "name": "all are taken",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": null,
+      "asked": 2,
+      "by": null,
+      "refused": []
+    }
+  },
+  {
+    "name": "251 takes a recipient as well",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 251,
+        "enhanced": "",
+        "text": "Will forward"
+      }
+    ],
+    "expect": {
+      "outcome": null,
+      "asked": 1,
+      "by": null,
+      "refused": []
+    }
+  },
+  {
+    "name": "one of three is refused for good",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": null,
+      "asked": 3,
+      "by": null,
+      "refused": [
+        1
+      ]
+    }
+  },
+  {
+    "name": "a refusal because of the sender, while others are taken",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": null,
+      "asked": 2,
+      "by": null,
+      "refused": [
+        0
+      ]
+    }
+  },
+  {
+    "name": "all are refused for good",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 553,
+        "enhanced": "5.1.2",
+        "text": "No such domain"
+      }
+    ],
+    "expect": {
+      "outcome": "rejected",
+      "asked": 2,
+      "by": 0,
+      "refused": []
+    }
+  },
+  {
+    "name": "all are refused, one because of the sender",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "one is refused for now, the others are taken",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "deferred",
+      "asked": 3,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "one is refused for now, the other for good",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      }
+    ],
+    "expect": {
+      "outcome": "deferred",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "for now comes before for good, in any order",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      }
+    ],
+    "expect": {
+      "outcome": "deferred",
+      "asked": 2,
+      "by": 0,
+      "refused": []
+    }
+  },
+  {
+    "name": "all are refused, the sender comes before for now",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "the sender comes before for now, in any order",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      },
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 0,
+      "refused": []
+    }
+  },
+  {
+    "name": "somebody is taken, so for now decides and not the sender",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      },
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "deferred",
+      "asked": 3,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "the first of two that are refused for now gives the reason",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 452,
+        "enhanced": "4.2.2",
+        "text": "Full"
+      }
+    ],
+    "expect": {
+      "outcome": "deferred",
+      "asked": 2,
+      "by": 0,
+      "refused": []
+    }
+  },
+  {
+    "name": "a used up allowance ends it at once",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.4.5",
+        "text": "Daily limit"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "quota",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "a used up allowance comes before for now",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.4.5",
+        "text": "Daily limit"
+      }
+    ],
+    "expect": {
+      "outcome": "quota",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "a used up allowance comes before for good",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.4.5",
+        "text": "Daily limit"
+      }
+    ],
+    "expect": {
+      "outcome": "quota",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "a lost sign-in ends it at once",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 550,
+        "enhanced": "5.1.1",
+        "text": "No such user"
+      },
+      {
+        "code": 530,
+        "enhanced": "5.7.0",
+        "text": "Authentication required"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "auth",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "too fast ends it at once",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 553,
+        "enhanced": "5.7.1",
+        "text": "Not your sender"
+      },
+      {
+        "code": 451,
+        "enhanced": "4.3.2",
+        "text": "Slow down"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "throttled",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "a server that says goodbye ends it at once",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 421,
+        "enhanced": "",
+        "text": "Closing"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "transient",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "too many recipients is about the message, so nobody gets it",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.5.3",
+        "text": "Too many recipients"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 3,
+      "by": 2,
+      "refused": []
+    }
+  },
+  {
+    "name": "the older code for too many recipients",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 552,
+        "enhanced": "",
+        "text": "Too many"
+      },
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "too many recipients after one that is refused for now",
+    "provider": "smtp",
+    "replies": [
+      {
+        "code": 450,
+        "enhanced": "4.2.0",
+        "text": "Greylisted"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.5.3",
+        "text": "Too many recipients"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "Gmail: too many recipients",
+    "provider": "gmail",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 550,
+        "enhanced": "5.5.3",
+        "text": "Too many recipients"
+      }
+    ],
+    "expect": {
+      "outcome": "unsuitable",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  },
+  {
+    "name": "Gmail: a recipient that gets too much mail stops the account",
+    "provider": "gmail",
+    "replies": [
+      {
+        "code": 250,
+        "enhanced": "2.1.5",
+        "text": "OK"
+      },
+      {
+        "code": 450,
+        "enhanced": "4.2.1",
+        "text": "The user you are trying to contact is receiving email too quickly."
+      }
+    ],
+    "expect": {
+      "outcome": "throttled",
+      "asked": 2,
+      "by": 1,
+      "refused": []
+    }
+  }
+]

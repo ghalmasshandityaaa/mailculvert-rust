@@ -1,0 +1,770 @@
+[
+  {
+    "name": "priority: the list, whatever was used",
+    "strategy": "priority",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              99,
+              99
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              99,
+              99
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": null
+      },
+      {
+        "name": "c",
+        "weight": 5,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "name": "round robin: the fewest messages first, not recipients",
+    "strategy": "round_robin",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              3,
+              3
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              3,
+              3
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              50
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              50
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "c",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              2,
+              2
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              2
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "b",
+      "c",
+      "a"
+    ]
+  },
+  {
+    "name": "round robin: divided by the weight",
+    "strategy": "round_robin",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              3,
+              3
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              3,
+              3
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 4,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              8,
+              8
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              8,
+              8
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "c",
+        "weight": 2,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              5,
+              5
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              5,
+              5
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "b",
+      "c",
+      "a"
+    ]
+  },
+  {
+    "name": "round robin: ties keep the list",
+    "strategy": "round_robin",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 3,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              3,
+              3
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              3,
+              3
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "c",
+        "weight": 2,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              2,
+              2
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              2
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "d",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": null
+      }
+    ],
+    "expect": [
+      "d",
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "name": "round robin: older than 24 hours does not count",
+    "strategy": "round_robin",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1997991,
+              90,
+              90
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              90,
+              90
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "b",
+      "a"
+    ]
+  },
+  {
+    "name": "least used: the fullest limit of each account",
+    "strategy": "least_used",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "day",
+            "count": "recipients"
+          },
+          {
+            "max": 1000,
+            "per": "month",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              10,
+              10
+            ]
+          ],
+          "d": [
+            [
+              20808,
+              890,
+              890
+            ],
+            [
+              20813,
+              10,
+              10
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 200,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              100,
+              100
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              100,
+              100
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "c",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 10,
+            "per": "24h",
+            "count": "messages"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              2,
+              90
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              2,
+              90
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "c",
+      "b",
+      "a"
+    ]
+  },
+  {
+    "name": "least used: without limits nothing is used",
+    "strategy": "least_used",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              500,
+              500
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              500,
+              500
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      }
+    ],
+    "expect": [
+      "b",
+      "a"
+    ]
+  },
+  {
+    "name": "least used: ties keep the list",
+    "strategy": "least_used",
+    "now": 1798279620000,
+    "accounts": [
+      {
+        "name": "a",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 300,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              100,
+              100
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              100,
+              100
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "b",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 3,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": {
+          "v": 1,
+          "q": [
+            [
+              1998088,
+              1,
+              1
+            ]
+          ],
+          "d": [
+            [
+              20813,
+              1,
+              1
+            ]
+          ],
+          "blockedUntil": 0,
+          "blockedReason": "",
+          "failures": 0
+        }
+      },
+      {
+        "name": "c",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": null
+      },
+      {
+        "name": "d",
+        "weight": 1,
+        "limits": [
+          {
+            "max": 100,
+            "per": "24h",
+            "count": "recipients"
+          }
+        ],
+        "state": null
+      }
+    ],
+    "expect": [
+      "c",
+      "d",
+      "a",
+      "b"
+    ]
+  }
+]
